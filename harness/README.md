@@ -35,3 +35,5 @@ Phase 0 dừng ở quyết định thiết kế. Việc tạo nhánh và triển
 ## Bài thực hành độc lập
 
 [Phase 2 · Chọn ngữ cảnh cho từng vai trò](./phase-2/README.md) dùng một màn hình tìm kiếm giả lập. Thử khôi phục từ mã việc và đối chiếu 16 tình huống với Python. Mã Swift và báo cáo mẫu có sẵn để chạy ngoại tuyến.
+
+[Phase 3 · Bàn giao và khôi phục phiên](./phase-3/README.md) dùng hai clone Git cục bộ và 24 ca thử để kiểm tra quyền ghi, các thay đổi chưa commit và khả năng tiếp tục sau khi bị gián đoạn.

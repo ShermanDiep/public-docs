@@ -1,0 +1,29 @@
+test_01_fresh_process_read_only (__main__.Resume.test_01_fresh_process_read_only) ... ok
+test_02_five_sessions (__main__.Resume.test_02_five_sessions) ... ok
+test_03_no_takeover (__main__.Resume.test_03_no_takeover) ... ok
+test_04_handoff_race (__main__.Resume.test_04_handoff_race) ... ok
+test_05_stale_owner (__main__.Resume.test_05_stale_owner) ... ok
+test_06_reused_session_id (__main__.Resume.test_06_reused_session_id) ... ok
+test_07_duplicate_request (__main__.Resume.test_07_duplicate_request) ... ok
+test_08_resume_after_interruption (__main__.Resume.test_08_resume_after_interruption) ... ok
+test_09_dirty_working_copy (__main__.Resume.test_09_dirty_working_copy) ... ok
+test_10_untracked (__main__.Resume.test_10_untracked) ... ok
+test_11_index_diff_only (__main__.Resume.test_11_index_diff_only) ... ok
+test_12_branch_changed (__main__.Resume.test_12_branch_changed) ... ok
+test_13_spec_changed (__main__.Resume.test_13_spec_changed) ... ok
+test_14_approval_needs_confirmation (__main__.Resume.test_14_approval_needs_confirmation) ... ok
+test_15_approval_invalidated (__main__.Resume.test_15_approval_invalidated) ... ok
+test_16_parallel_tasks (__main__.Resume.test_16_parallel_tasks) ... ok
+test_17_crash_before_replace (__main__.Resume.test_17_crash_before_replace) ... ok
+test_18_crash_after_replace (__main__.Resume.test_18_crash_after_replace) ... ok
+test_19_corrupt_checkpoint (__main__.Resume.test_19_corrupt_checkpoint) ... ok
+test_20_incomplete_evidence (__main__.Resume.test_20_incomplete_evidence) ... ok
+test_21_wrong_task (__main__.Resume.test_21_wrong_task) ... ok
+test_22_init_twice (__main__.Resume.test_22_init_twice) ... ok
+test_23_untracked_blocks_narrow_rerun (__main__.Resume.test_23_untracked_blocks_narrow_rerun) ... ok
+test_24_changed_branch_history (__main__.Resume.test_24_changed_branch_history) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 8.018s
+
+OK

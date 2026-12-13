@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 3 · Bàn giao và khôi phục</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f0;color:#153936;font:16px/1.55 system-ui,sans-serif;margin:0}header{background:#10383b;color:white}header div,main{max-width:1060px;padding:24px;margin:auto}header div{padding-block:34px}small{font-size:12px;letter-spacing:.12em;font-weight:700}header small{color:#9fe4ca}h1,h2,h3{line-height:1.25;letter-spacing:-.03em;margin:.5em 0}h1{font-size:clamp(28px,4vw,40px)}h2{font-size:24px}h3{font-size:20px}p{margin:6px 0}header p{color:#d6e6df}button{font:inherit;font-weight:600;background:#fff;color:#16473c;border:1px solid #bbd1c9;cursor:pointer;border-radius:12px;padding:10px 15px;text-align:left}button:focus-visible{outline:3px solid #c0892b}button:disabled{opacity:.45;cursor:default}button[aria-current=step],#next{background:#116450;border-color:#116450;color:white}nav{display:flex;flex-direction:column;gap:8px}main{display:grid;grid-template-columns:270px 1fr;gap:24px}section,article{background:white;border:1px solid #d7e2da;padding:20px;border-radius:17px;min-width:0}.rail,.actions{display:flex;gap:8px;align-items:center;justify-content:space-between}.rail{color:#42716c}.actions{margin-top:10px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}article{padding:14px}article:first-child{border-top:5px solid #0b8362}article:last-child{border-top:5px solid #8bada7}.panel{min-width:0}code{display:block;overflow-wrap:anywhere;font-size:14px;background:#eff5f3;padding:12px;border-radius:8px;margin-top:12px}.stop{background:#ffebdd;color:#813410}dl{margin-bottom:4px}dt{font-size:13px;color:#59736e;margin-top:10px}dd{margin:0;font-size:15px;font-weight:600;overflow-wrap:anywhere}.change{color:#a54821}.tag{border-radius:8px;padding:8px 10px;background:#edf3f0;font-size:14px;font-weight:600}.warn{background:#ffe6d3;color:#823b16}footer{font-size:14px;color:#4d6661}progress{accent-color:#116450;width:42%} @media(max-width:780px){main{display:flex;flex-direction:column;padding:14px;gap:12px}nav{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}nav button{padding:6px;font-size:13px}section{padding:14px}.cards{gap:6px}article{padding:10px}dd{font-size:14px}}
+</style></head>
+<body>
+<header><div><small>HARNESS V2　 /　 PHASE 03　 /　 iOS</small><h1>Khi một chat khác tiếp quản</h1><p>Đi qua tám mốc của hai task. So sánh bước 6 và 7 để thấy vì sao chỉ lưu Git HEAD chưa đủ.</p></div></header>
+<main>
+<nav id="nav" aria-label="Mốc bàn giao"></nav>
+<div class="panel"><section aria-live="polite"><div class="rail"><small id="number"></small><progress id="bar" max="8" aria-label="Tiến trình"></progress></div><h2 id="title"></h2><p id="desc"></p><code id="cmd"></code><code class="stop" id="error" hidden></code>
+<div class="actions"><button id="prev">← Trước</button><button id="next">Tiếp →</button></div></section>
+<div class="cards" id="cards"></div>
+<footer>Chữ màu cam chỉ dữ liệu vừa đổi. Đây là bản phát lại từ hai clone Git cục bộ. Các nút chỉ thay đổi mốc đang xem. Trang không ghi file, gọi mạng, duyệt công việc hoặc điều khiển Codex.</footer></div></main>
+<script>
+const steps=[
+  {
+    "title": "Hai task cùng mở",
+    "action": "show SEARCH-01",
+    "desc": "Chat 1 đang giữ quyền ghi SEARCH-01. Báo cáo mẫu đạt 6/6 ca Swift. Người dùng vẫn cần duyệt chặng kiểm chứng.",
+    "error": "",
+    "first": {
+      "task": "SEARCH-01",
+      "clone": "ios-01",
+      "owner": "chat1",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    },
+    "second": {
+      "task": "SEARCH-02",
+      "clone": "ios-02",
+      "owner": "chat2",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    }
+  },
+  {
+    "title": "Chat mới đến sớm",
+    "action": "resume SEARCH-01 --session chat3 --rev 1",
+    "desc": "Chat 3 chỉ có thể xem. Dù biết mã việc và đúng phiên bản, phiên này chưa được tiếp quản.",
+    "error": "STOP · Writer still assigned. Handoff first.",
+    "first": {
+      "task": "SEARCH-01",
+      "clone": "ios-01",
+      "owner": "chat1",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    },
+    "second": {
+      "task": "SEARCH-02",
+      "clone": "ios-02",
+      "owner": "chat2",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    }
+  },
+  {
+    "title": "Chat 1 bàn giao",
+    "action": "handoff SEARCH-01 --session chat1 --rev 1 --epoch 1",
+    "desc": "Checkpoint đã tăng phiên bản. Không có ai đang giữ quyền ghi. Clone vẫn thuộc task, không trả vào kho trống.",
+    "error": "",
+    "first": {
+      "task": "SEARCH-01",
+      "clone": "ios-01",
+      "owner": null,
+      "epoch": 1,
+      "rev": 2,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    },
+    "second": {
+      "task": "SEARCH-02",
+      "clone": "ios-02",
+      "owner": "chat2",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    }
+  },
+  {
+    "title": "Chat 3 nhận việc",
+    "action": "resume SEARCH-01 --session chat3 --rev 2",
+    "desc": "Lần cấp quyền tăng lên 2. Việc tiếp quản giữ nguyên bước chờ duyệt. Không tạo PR hay thực hiện review.",
+    "error": "",
+    "first": {
+      "task": "SEARCH-01",
+      "clone": "ios-01",
+      "owner": "chat3",
+      "epoch": 2,
+      "rev": 3,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    },
+    "second": {
+      "task": "SEARCH-02",
+      "clone": "ios-02",
+      "owner": "chat2",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    }
+  },
+  {
+    "title": "Chat 1 gửi ghi chú trễ",
+    "action": "note SEARCH-01 --session chat1 --rev 3 --epoch 1 --note late",
+    "desc": "Ngay cả khi biết phiên bản checkpoint mới, chat cũ vẫn bị từ chối vì không còn quyền.",
+    "error": "STOP · Writer or epoch mismatch",
+    "first": {
+      "task": "SEARCH-01",
+      "clone": "ios-01",
+      "owner": "chat3",
+      "epoch": 2,
+      "rev": 3,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    },
+    "second": {
+      "task": "SEARCH-02",
+      "clone": "ios-02",
+      "owner": "chat2",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    }
+  },
+  {
+    "title": "Duyệt thủ công trong lab",
+    "action": "approve SEARCH-01 --session chat3 --rev 3 --epoch 2 --confirmed",
+    "desc": "Thao tác này mô phỏng người dùng duyệt chặng kiểm chứng. Bước review đã sẵn sàng, chưa tự chạy.",
+    "error": "",
+    "first": {
+      "task": "SEARCH-01",
+      "clone": "ios-01",
+      "owner": "chat3",
+      "epoch": 2,
+      "rev": 4,
+      "gate_effective": "approved",
+      "next": "ready_for_review",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    },
+    "second": {
+      "task": "SEARCH-02",
+      "clone": "ios-02",
+      "owner": "chat2",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    }
+  },
+  {
+    "title": "Sửa file ngoài phiên",
+    "action": "show SEARCH-01",
+    "desc": "HEAD và phiên bản checkpoint không đổi. Nội dung file đã khác nên báo cáo cũ hết hiệu lực. SEARCH-02 không bị tác động.",
+    "error": "",
+    "first": {
+      "task": "SEARCH-01",
+      "clone": "ios-01",
+      "owner": "chat3",
+      "epoch": 2,
+      "rev": 4,
+      "gate_effective": "invalidated",
+      "next": "reverify",
+      "changes_since_check": [
+        "work",
+        "source",
+        "dirty"
+      ],
+      "changed_since_checkpoint": true,
+      "dirty": true,
+      "head": "7d2423b"
+    },
+    "second": {
+      "task": "SEARCH-02",
+      "clone": "ios-02",
+      "owner": "chat2",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    }
+  },
+  {
+    "title": "Khôi phục sau gián đoạn",
+    "action": "recover SEARCH-01 --session chat4 --rev 4 --confirmed",
+    "desc": "Giả định đã xác nhận chat 3 dừng ghi. Chat 4 tiếp quản và giữ nguyên thay đổi. Cần kiểm chứng lại, không tự xóa file hoặc tự duyệt.",
+    "error": "",
+    "first": {
+      "task": "SEARCH-01",
+      "clone": "ios-01",
+      "owner": "chat4",
+      "epoch": 3,
+      "rev": 5,
+      "gate_effective": "invalidated",
+      "next": "reverify",
+      "changes_since_check": [
+        "work",
+        "source",
+        "dirty"
+      ],
+      "changed_since_checkpoint": false,
+      "dirty": true,
+      "head": "7d2423b"
+    },
+    "second": {
+      "task": "SEARCH-02",
+      "clone": "ios-02",
+      "owner": "chat2",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    }
+  }
+];
+const $=id=>document.getElementById(id);
+let pos=0;
+const next={wait_approval:'Chờ duyệt kiểm chứng',ready_for_review:'Sẵn sàng review',reverify:'Cần kiểm chứng lại'};
+const gate={pending:'Chờ duyệt',approved:'Đã duyệt',invalidated:'Mất hiệu lực'};
+function add(parent,kind,text){
+ const child=document.createElement(kind);child.textContent=text;
+ parent.appendChild(child);return child
+}
+function values(s){return [s.owner||'Chưa giao',s.epoch,s.rev,s.head,s.dirty?'Có thay đổi':'Sạch',gate[s.gate_effective]]}
+function draw(i){
+ pos=i;
+ const step=steps[i];
+ $('number').textContent='MỐC '+(i+1)+' / '+steps.length;$('bar').value=i+1;
+ $('title').textContent=step.title;$('desc').textContent=step.desc;
+ $('cmd').textContent='python3 phase3.py '+step.action;
+ $('error').textContent=step.error;$('error').hidden=!step.error;
+ $('prev').disabled=i===0;
+ $('next').textContent=i===steps.length-1?'Xem lại ↺':'Tiếp →';
+ Array.from($('nav').children).forEach((b,j)=>b.setAttribute('aria-current',j===i?'step':'false'));
+ $('cards').replaceChildren();
+ for(const k of ['first','second']){
+   const s=step[k],prior=values(steps[Math.max(0,i-1)][k]);
+   const item=add($('cards'),'article','');
+   add(item,'small',s.clone);
+   add(item,'h3',s.task);
+   add(item,'div',next[s.next]).className=s.next==='reverify'?'tag warn':'tag';
+   const list=add(item,'dl','');
+   const names=['Phiên giữ quyền','Lần cấp quyền','Phiên bản checkpoint','Git HEAD','Thư mục làm việc','Duyệt kiểm chứng'];
+   values(s).forEach((v,n)=>{add(list,'dt',names[n]);add(list,'dd',v).className=v===prior[n]?'':'change'});
+ }
+}
+steps.forEach((s,i)=>{add($('nav'),'button',(i+1)+'. '+s.title).onclick=()=>draw(i)});
+$('prev').onclick=()=>draw(Math.max(0,pos-1));$('next').onclick=()=>draw((pos+1)%steps.length);
+draw(0);
+</script></body></html>

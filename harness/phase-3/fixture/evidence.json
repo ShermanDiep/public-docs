@@ -1,0 +1,13 @@
+{
+  "target": "SearchLab",
+  "method": "latestRequest",
+  "digest": "d6d1beff64b7da80dac269b392613b3f944f20db96f40f692415a3a57cacc010",
+  "cases": {
+    "C1": "PASS",
+    "C2": "PASS",
+    "C3": "PASS",
+    "C4": "PASS",
+    "C5": "PASS",
+    "C6": "PASS"
+  }
+}

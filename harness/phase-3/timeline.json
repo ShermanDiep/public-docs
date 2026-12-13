@@ -1,0 +1,266 @@
+[
+  {
+    "title": "Hai task cùng mở",
+    "action": "show SEARCH-01",
+    "desc": "Chat 1 đang giữ quyền ghi SEARCH-01. Báo cáo mẫu đạt 6/6 ca Swift. Người dùng vẫn cần duyệt chặng kiểm chứng.",
+    "error": "",
+    "first": {
+      "task": "SEARCH-01",
+      "clone": "ios-01",
+      "owner": "chat1",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    },
+    "second": {
+      "task": "SEARCH-02",
+      "clone": "ios-02",
+      "owner": "chat2",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    }
+  },
+  {
+    "title": "Chat mới đến sớm",
+    "action": "resume SEARCH-01 --session chat3 --rev 1",
+    "desc": "Chat 3 chỉ có thể xem. Dù biết mã việc và đúng phiên bản, phiên này chưa được tiếp quản.",
+    "error": "STOP · Writer still assigned. Handoff first.",
+    "first": {
+      "task": "SEARCH-01",
+      "clone": "ios-01",
+      "owner": "chat1",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    },
+    "second": {
+      "task": "SEARCH-02",
+      "clone": "ios-02",
+      "owner": "chat2",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    }
+  },
+  {
+    "title": "Chat 1 bàn giao",
+    "action": "handoff SEARCH-01 --session chat1 --rev 1 --epoch 1",
+    "desc": "Checkpoint đã tăng phiên bản. Không có ai đang giữ quyền ghi. Clone vẫn thuộc task, không trả vào kho trống.",
+    "error": "",
+    "first": {
+      "task": "SEARCH-01",
+      "clone": "ios-01",
+      "owner": null,
+      "epoch": 1,
+      "rev": 2,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    },
+    "second": {
+      "task": "SEARCH-02",
+      "clone": "ios-02",
+      "owner": "chat2",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    }
+  },
+  {
+    "title": "Chat 3 nhận việc",
+    "action": "resume SEARCH-01 --session chat3 --rev 2",
+    "desc": "Lần cấp quyền tăng lên 2. Việc tiếp quản giữ nguyên bước chờ duyệt. Không tạo PR hay thực hiện review.",
+    "error": "",
+    "first": {
+      "task": "SEARCH-01",
+      "clone": "ios-01",
+      "owner": "chat3",
+      "epoch": 2,
+      "rev": 3,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    },
+    "second": {
+      "task": "SEARCH-02",
+      "clone": "ios-02",
+      "owner": "chat2",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    }
+  },
+  {
+    "title": "Chat 1 gửi ghi chú trễ",
+    "action": "note SEARCH-01 --session chat1 --rev 3 --epoch 1 --note late",
+    "desc": "Ngay cả khi biết phiên bản checkpoint mới, chat cũ vẫn bị từ chối vì không còn quyền.",
+    "error": "STOP · Writer or epoch mismatch",
+    "first": {
+      "task": "SEARCH-01",
+      "clone": "ios-01",
+      "owner": "chat3",
+      "epoch": 2,
+      "rev": 3,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    },
+    "second": {
+      "task": "SEARCH-02",
+      "clone": "ios-02",
+      "owner": "chat2",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    }
+  },
+  {
+    "title": "Duyệt thủ công trong lab",
+    "action": "approve SEARCH-01 --session chat3 --rev 3 --epoch 2 --confirmed",
+    "desc": "Thao tác này mô phỏng người dùng duyệt chặng kiểm chứng. Bước review đã sẵn sàng, chưa tự chạy.",
+    "error": "",
+    "first": {
+      "task": "SEARCH-01",
+      "clone": "ios-01",
+      "owner": "chat3",
+      "epoch": 2,
+      "rev": 4,
+      "gate_effective": "approved",
+      "next": "ready_for_review",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    },
+    "second": {
+      "task": "SEARCH-02",
+      "clone": "ios-02",
+      "owner": "chat2",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    }
+  },
+  {
+    "title": "Sửa file ngoài phiên",
+    "action": "show SEARCH-01",
+    "desc": "HEAD và phiên bản checkpoint không đổi. Nội dung file đã khác nên báo cáo cũ hết hiệu lực. SEARCH-02 không bị tác động.",
+    "error": "",
+    "first": {
+      "task": "SEARCH-01",
+      "clone": "ios-01",
+      "owner": "chat3",
+      "epoch": 2,
+      "rev": 4,
+      "gate_effective": "invalidated",
+      "next": "reverify",
+      "changes_since_check": [
+        "work",
+        "source",
+        "dirty"
+      ],
+      "changed_since_checkpoint": true,
+      "dirty": true,
+      "head": "7d2423b"
+    },
+    "second": {
+      "task": "SEARCH-02",
+      "clone": "ios-02",
+      "owner": "chat2",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    }
+  },
+  {
+    "title": "Khôi phục sau gián đoạn",
+    "action": "recover SEARCH-01 --session chat4 --rev 4 --confirmed",
+    "desc": "Giả định đã xác nhận chat 3 dừng ghi. Chat 4 tiếp quản và giữ nguyên thay đổi. Cần kiểm chứng lại, không tự xóa file hoặc tự duyệt.",
+    "error": "",
+    "first": {
+      "task": "SEARCH-01",
+      "clone": "ios-01",
+      "owner": "chat4",
+      "epoch": 3,
+      "rev": 5,
+      "gate_effective": "invalidated",
+      "next": "reverify",
+      "changes_since_check": [
+        "work",
+        "source",
+        "dirty"
+      ],
+      "changed_since_checkpoint": false,
+      "dirty": true,
+      "head": "7d2423b"
+    },
+    "second": {
+      "task": "SEARCH-02",
+      "clone": "ios-02",
+      "owner": "chat2",
+      "epoch": 1,
+      "rev": 1,
+      "gate_effective": "pending",
+      "next": "wait_approval",
+      "changes_since_check": [],
+      "changed_since_checkpoint": false,
+      "dirty": false,
+      "head": "7d2423b"
+    }
+  }
+]
