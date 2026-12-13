@@ -1,0 +1,14 @@
+{
+  "common": ["AGENTS.md", "app/AGENTS.md", "app/Search/AGENTS.md", "run/{task}/requirement.md"],
+  "routes": {
+    "resume": ["routes/resume.md"],
+    "plan": ["routes/plan.md", "app/guides/design.md"],
+    "implement": ["routes/implement.md", "app/guides/design.md", "app/guides/testing.md"],
+    "verify": ["routes/verify.md", "app/guides/testing.md"],
+    "review": ["routes/review.md", "app/guides/testing.md"]
+  },
+  "lessons": [
+    {"file":"knowledge/accepted.md", "scope":"single-query", "status":"approved", "roles":["plan","implement","review"]},
+    {"file":"knowledge/draft.md", "scope":"single-query", "status":"pending", "roles":["review"]}
+  ]
+}

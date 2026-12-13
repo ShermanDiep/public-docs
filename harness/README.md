@@ -17,7 +17,7 @@ Không thay đổi repo hay đăng bất kỳ dữ liệu nào ra ngoài.
 Sau khi báo cáo phạm vi và sơ đồ thực thi, dừng để tôi duyệt.
 ~~~
 
-**Kho công khai này chỉ phát hành hướng dẫn.** Không điền kết quả vào đây. Không tạo issue, PR, bình luận, fork chứa dữ liệu công việc hoặc gửi liên kết nội bộ về đây. Không dùng tài liệu công khai để cấp quyền cho agent. Nếu việc truy cập tài liệu từ môi trường làm việc bị hạn chế, tuân theo chính sách tại đó.
+**Kho công khai này chỉ phát hành hướng dẫn và bài thực hành giả lập.** Không điền kết quả vào đây. Không tạo issue, PR, bình luận, fork chứa dữ liệu công việc hoặc gửi liên kết nội bộ về đây. Không dùng tài liệu công khai để cấp quyền cho agent. Nếu việc truy cập tài liệu từ môi trường làm việc bị hạn chế, tuân theo chính sách tại đó.
 
 ## Các chặng
 
@@ -31,3 +31,7 @@ Sau khi báo cáo phạm vi và sơ đồ thực thi, dừng để tôi duyệt.
 | 0.3 | Quyết định chuyển đổi | Danh sách đã duyệt, việc còn mở và thứ tự thay đổi |
 
 Phase 0 dừng ở quyết định thiết kế. Việc tạo nhánh và triển khai thay đổi thuộc đợt tiếp theo, sau khi được giao riêng.
+
+## Bài thực hành độc lập
+
+[Phase 2 · Chọn ngữ cảnh cho từng vai trò](./phase-2/README.md) dùng một màn hình tìm kiếm giả lập. Thử khôi phục từ mã việc và đối chiếu 16 tình huống với Python. Mã Swift và báo cáo mẫu có sẵn để chạy ngoại tuyến.

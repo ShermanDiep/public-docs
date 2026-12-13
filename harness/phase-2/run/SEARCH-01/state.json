@@ -1,0 +1,11 @@
+{
+  "task": "SEARCH-01",
+  "module": "Search",
+  "mode": "A",
+  "stage": "await_verification_approval",
+  "requirement_revision": "r2",
+  "approval": "pending",
+  "target": "SearchLab",
+  "scope": "single-query",
+  "approved_requirement_sha256": "be62a61ff7c64e69c231fa15c5f923903a006c438aa56bbb2a4f2bee6dee8687"
+}

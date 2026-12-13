@@ -1,0 +1,216 @@
+{
+  "routes": [
+    {
+      "role": "resume",
+      "documents": {
+        "AGENTS.md": "# Bản đồ của lab cá nhân\n- [H1] Lab kiểm tra cách chọn ngữ cảnh cho màn hình tìm kiếm Swift. Chỉ đọc, không sửa app, không mở PR.\n- [H2] Khi nhận mã việc, dùng `python3 context.py SEARCH-01` tại gốc. Thay mã bằng đúng mã nhận được. Không đoán task khác khi thiếu dữ liệu.\n- [H3] Mở chỉ dẫn tại app và module trước khi dùng tài liệu theo vai trò. Nếu nguồn mâu thuẫn, giữ điểm dừng và nêu điều cần làm rõ.\n- [H4] Chế độ A. Chỉ người dùng duyệt bước mới. Bản xem trước cho vai trò khác không thay đổi quyền hoặc tiến độ.\n- [H5] Yêu cầu đã duyệt xác định hành vi. Báo cáo test chỉ xác nhận ca đã chạy trên đúng phiên bản. Bài học là gợi ý.\n",
+        "app/AGENTS.md": "# Phạm vi app\n- [A1] Logic Swift nằm trong module Search. Đọc chỉ dẫn của module, đối chiếu đúng target và đường dẫn.\n- [A2] Không coi kiểm tra logic là bằng chứng UI hoặc bằng chứng đã tích hợp vào app.\n",
+        "app/Search/AGENTS.md": "# Phạm vi Search\n- [M1] SearchLab là ví dụ danh sách một truy vấn. Thành phần phân trang có hành vi khác và nằm ngoài phạm vi.\n- [M2] Từ gốc lab, lệnh kiểm tra logic là `python3 check_swift.py`. Đọc kết quả của latestRequest. Không tự ghi đè báo cáo của lần trước.\n",
+        "run/SEARCH-01/requirement.md": "# SEARCH-01 • Yêu cầu r2\n- [B1] Chỉ lần tìm mới nhất được cập nhật danh sách và lỗi. Xóa ô nhập phải trở về trạng thái ban đầu.\n- [B2] C5 • Gửi A₁ → B₂ → A₃, nhận A₃ → B₂ → A₁. Giữ A₃. Cùng từ khóa chưa đủ để xác định cùng một lần tìm.\n- [B3] Lỗi của lần gửi hiện hành vẫn phải hiển thị. Phạm vi chỉ gồm logic và test.\n",
+        "routes/resume.md": "# Khôi phục\n- [R1] Trả lời ngắn theo thứ tự mục tiêu, nguồn xác nhận, lệnh thử, độ mới bằng chứng và điều đang chờ.\n- [R2] Nếu nội dung thay đổi, chỉ rõ phần cần xác nhận lại. Không tự chọn bước tiếp theo theo thời gian sửa file.\n"
+      },
+      "refs": [],
+      "all": 29,
+      "used": 14,
+      "needed": 14,
+      "extra": [],
+      "omitted": [
+        "app/guides/testing.md",
+        "app/guides/design.md",
+        "knowledge/accepted.md",
+        "routes/plan.md",
+        "routes/implement.md",
+        "routes/verify.md",
+        "routes/review.md"
+      ],
+      "evidence": "passed"
+    },
+    {
+      "role": "plan",
+      "documents": {
+        "AGENTS.md": "# Bản đồ của lab cá nhân\n- [H1] Lab kiểm tra cách chọn ngữ cảnh cho màn hình tìm kiếm Swift. Chỉ đọc, không sửa app, không mở PR.\n- [H2] Khi nhận mã việc, dùng `python3 context.py SEARCH-01` tại gốc. Thay mã bằng đúng mã nhận được. Không đoán task khác khi thiếu dữ liệu.\n- [H3] Mở chỉ dẫn tại app và module trước khi dùng tài liệu theo vai trò. Nếu nguồn mâu thuẫn, giữ điểm dừng và nêu điều cần làm rõ.\n- [H4] Chế độ A. Chỉ người dùng duyệt bước mới. Bản xem trước cho vai trò khác không thay đổi quyền hoặc tiến độ.\n- [H5] Yêu cầu đã duyệt xác định hành vi. Báo cáo test chỉ xác nhận ca đã chạy trên đúng phiên bản. Bài học là gợi ý.\n",
+        "app/AGENTS.md": "# Phạm vi app\n- [A1] Logic Swift nằm trong module Search. Đọc chỉ dẫn của module, đối chiếu đúng target và đường dẫn.\n- [A2] Không coi kiểm tra logic là bằng chứng UI hoặc bằng chứng đã tích hợp vào app.\n",
+        "app/Search/AGENTS.md": "# Phạm vi Search\n- [M1] SearchLab là ví dụ danh sách một truy vấn. Thành phần phân trang có hành vi khác và nằm ngoài phạm vi.\n- [M2] Từ gốc lab, lệnh kiểm tra logic là `python3 check_swift.py`. Đọc kết quả của latestRequest. Không tự ghi đè báo cáo của lần trước.\n",
+        "run/SEARCH-01/requirement.md": "# SEARCH-01 • Yêu cầu r2\n- [B1] Chỉ lần tìm mới nhất được cập nhật danh sách và lỗi. Xóa ô nhập phải trở về trạng thái ban đầu.\n- [B2] C5 • Gửi A₁ → B₂ → A₃, nhận A₃ → B₂ → A₁. Giữ A₃. Cùng từ khóa chưa đủ để xác định cùng một lần tìm.\n- [B3] Lỗi của lần gửi hiện hành vẫn phải hiển thị. Phạm vi chỉ gồm logic và test.\n",
+        "routes/plan.md": "# Lập kế hoạch\n- [P1] Ghép mỗi hành vi vào một phần việc có thể review và một ví dụ khiến cách làm đơn giản bị sai.\n- [P2] Tự tìm nơi quản lý state. Chỉ hỏi người dùng về các hành vi chưa chốt làm đổi kết quả.\n",
+        "app/guides/design.md": "# Mẫu tham chiếu\n- [D1] Đọc Sources/Search.swift để hiểu trạng thái idle, loading, results và failed. Hai chiến lược đầu minh họa lỗi có chủ đích.\n- [D2] Kiểm tra cả lúc nhận lỗi và lúc nhận dữ liệu. Không đổi giao diện mạng chỉ để sửa state hiển thị.\n- [D3] Duy trì giới hạn của fixture. Không đưa dependency mới vào lab.\n",
+        "knowledge/accepted.md": "# Kinh nghiệm đã duyệt trong ví dụ\n- [K1] Khi hiển thị đúng một lần tìm, kiểm tra cả dữ liệu và lỗi từ các request cũ trùng từ khóa.\n"
+      },
+      "refs": [
+        "app/Search/Sources/Search.swift"
+      ],
+      "all": 29,
+      "used": 18,
+      "needed": 16,
+      "extra": [
+        "D3",
+        "H2"
+      ],
+      "omitted": [
+        "app/guides/testing.md",
+        "routes/resume.md",
+        "routes/implement.md",
+        "routes/verify.md",
+        "routes/review.md"
+      ],
+      "evidence": "withheld"
+    },
+    {
+      "role": "implement",
+      "documents": {
+        "AGENTS.md": "# Bản đồ của lab cá nhân\n- [H1] Lab kiểm tra cách chọn ngữ cảnh cho màn hình tìm kiếm Swift. Chỉ đọc, không sửa app, không mở PR.\n- [H2] Khi nhận mã việc, dùng `python3 context.py SEARCH-01` tại gốc. Thay mã bằng đúng mã nhận được. Không đoán task khác khi thiếu dữ liệu.\n- [H3] Mở chỉ dẫn tại app và module trước khi dùng tài liệu theo vai trò. Nếu nguồn mâu thuẫn, giữ điểm dừng và nêu điều cần làm rõ.\n- [H4] Chế độ A. Chỉ người dùng duyệt bước mới. Bản xem trước cho vai trò khác không thay đổi quyền hoặc tiến độ.\n- [H5] Yêu cầu đã duyệt xác định hành vi. Báo cáo test chỉ xác nhận ca đã chạy trên đúng phiên bản. Bài học là gợi ý.\n",
+        "app/AGENTS.md": "# Phạm vi app\n- [A1] Logic Swift nằm trong module Search. Đọc chỉ dẫn của module, đối chiếu đúng target và đường dẫn.\n- [A2] Không coi kiểm tra logic là bằng chứng UI hoặc bằng chứng đã tích hợp vào app.\n",
+        "app/Search/AGENTS.md": "# Phạm vi Search\n- [M1] SearchLab là ví dụ danh sách một truy vấn. Thành phần phân trang có hành vi khác và nằm ngoài phạm vi.\n- [M2] Từ gốc lab, lệnh kiểm tra logic là `python3 check_swift.py`. Đọc kết quả của latestRequest. Không tự ghi đè báo cáo của lần trước.\n",
+        "run/SEARCH-01/requirement.md": "# SEARCH-01 • Yêu cầu r2\n- [B1] Chỉ lần tìm mới nhất được cập nhật danh sách và lỗi. Xóa ô nhập phải trở về trạng thái ban đầu.\n- [B2] C5 • Gửi A₁ → B₂ → A₃, nhận A₃ → B₂ → A₁. Giữ A₃. Cùng từ khóa chưa đủ để xác định cùng một lần tìm.\n- [B3] Lỗi của lần gửi hiện hành vẫn phải hiển thị. Phạm vi chỉ gồm logic và test.\n",
+        "routes/implement.md": "# Chuẩn bị triển khai\n- [I1] Chỉ ra chỗ nhận response, nguồn của mã lần tìm và lúc cần xóa hiệu lực. Ghi giới hạn diff.\n- [I2] Dự đoán ca đỏ trước khi sửa. Trong lab chỉ mô tả thay đổi.\n",
+        "app/guides/design.md": "# Mẫu tham chiếu\n- [D1] Đọc Sources/Search.swift để hiểu trạng thái idle, loading, results và failed. Hai chiến lược đầu minh họa lỗi có chủ đích.\n- [D2] Kiểm tra cả lúc nhận lỗi và lúc nhận dữ liệu. Không đổi giao diện mạng chỉ để sửa state hiển thị.\n- [D3] Duy trì giới hạn của fixture. Không đưa dependency mới vào lab.\n",
+        "app/guides/testing.md": "# Đối chiếu ca thử\n- [T1] Dùng Sources/main.swift để điều khiển thứ tự trả về. Ghi ID ca và kết quả, tránh sleep.\n- [T2] C1 thành công, C2 dữ liệu muộn, C3 lỗi muộn, C4 xóa, C5 lặp từ khóa, C6 lỗi hiện hành. Thiếu ca phải báo thiếu.\n- [T3] Lỗi biên dịch, sai target và lỗi assertion cần ba cách xử lý khác nhau. Giữ nguyên bằng chứng cũ để giải thích sự khác biệt.\n",
+        "knowledge/accepted.md": "# Kinh nghiệm đã duyệt trong ví dụ\n- [K1] Khi hiển thị đúng một lần tìm, kiểm tra cả dữ liệu và lỗi từ các request cũ trùng từ khóa.\n"
+      },
+      "refs": [
+        "app/Search/Sources/Search.swift",
+        "app/Search/Sources/main.swift"
+      ],
+      "all": 29,
+      "used": 21,
+      "needed": 19,
+      "extra": [
+        "H2",
+        "T3"
+      ],
+      "omitted": [
+        "routes/resume.md",
+        "routes/plan.md",
+        "routes/verify.md",
+        "routes/review.md"
+      ],
+      "evidence": "withheld"
+    },
+    {
+      "role": "verify",
+      "documents": {
+        "AGENTS.md": "# Bản đồ của lab cá nhân\n- [H1] Lab kiểm tra cách chọn ngữ cảnh cho màn hình tìm kiếm Swift. Chỉ đọc, không sửa app, không mở PR.\n- [H2] Khi nhận mã việc, dùng `python3 context.py SEARCH-01` tại gốc. Thay mã bằng đúng mã nhận được. Không đoán task khác khi thiếu dữ liệu.\n- [H3] Mở chỉ dẫn tại app và module trước khi dùng tài liệu theo vai trò. Nếu nguồn mâu thuẫn, giữ điểm dừng và nêu điều cần làm rõ.\n- [H4] Chế độ A. Chỉ người dùng duyệt bước mới. Bản xem trước cho vai trò khác không thay đổi quyền hoặc tiến độ.\n- [H5] Yêu cầu đã duyệt xác định hành vi. Báo cáo test chỉ xác nhận ca đã chạy trên đúng phiên bản. Bài học là gợi ý.\n",
+        "app/AGENTS.md": "# Phạm vi app\n- [A1] Logic Swift nằm trong module Search. Đọc chỉ dẫn của module, đối chiếu đúng target và đường dẫn.\n- [A2] Không coi kiểm tra logic là bằng chứng UI hoặc bằng chứng đã tích hợp vào app.\n",
+        "app/Search/AGENTS.md": "# Phạm vi Search\n- [M1] SearchLab là ví dụ danh sách một truy vấn. Thành phần phân trang có hành vi khác và nằm ngoài phạm vi.\n- [M2] Từ gốc lab, lệnh kiểm tra logic là `python3 check_swift.py`. Đọc kết quả của latestRequest. Không tự ghi đè báo cáo của lần trước.\n",
+        "run/SEARCH-01/requirement.md": "# SEARCH-01 • Yêu cầu r2\n- [B1] Chỉ lần tìm mới nhất được cập nhật danh sách và lỗi. Xóa ô nhập phải trở về trạng thái ban đầu.\n- [B2] C5 • Gửi A₁ → B₂ → A₃, nhận A₃ → B₂ → A₁. Giữ A₃. Cùng từ khóa chưa đủ để xác định cùng một lần tìm.\n- [B3] Lỗi của lần gửi hiện hành vẫn phải hiển thị. Phạm vi chỉ gồm logic và test.\n",
+        "routes/verify.md": "# Kiểm chứng\n- [V1] Đối chiếu danh sách ca và dấu vết mã nguồn trước khi công nhận kết quả.\n- [V2] Báo phần chưa xác minh, tách lỗi do môi trường khỏi lỗi hành vi.\n",
+        "app/guides/testing.md": "# Đối chiếu ca thử\n- [T1] Dùng Sources/main.swift để điều khiển thứ tự trả về. Ghi ID ca và kết quả, tránh sleep.\n- [T2] C1 thành công, C2 dữ liệu muộn, C3 lỗi muộn, C4 xóa, C5 lặp từ khóa, C6 lỗi hiện hành. Thiếu ca phải báo thiếu.\n- [T3] Lỗi biên dịch, sai target và lỗi assertion cần ba cách xử lý khác nhau. Giữ nguyên bằng chứng cũ để giải thích sự khác biệt.\n"
+      },
+      "refs": [
+        "app/Search/Sources/main.swift"
+      ],
+      "all": 29,
+      "used": 17,
+      "needed": 16,
+      "extra": [
+        "H2"
+      ],
+      "omitted": [
+        "app/guides/design.md",
+        "knowledge/accepted.md",
+        "routes/resume.md",
+        "routes/plan.md",
+        "routes/implement.md",
+        "routes/review.md"
+      ],
+      "evidence": "passed"
+    },
+    {
+      "role": "review",
+      "documents": {
+        "AGENTS.md": "# Bản đồ của lab cá nhân\n- [H1] Lab kiểm tra cách chọn ngữ cảnh cho màn hình tìm kiếm Swift. Chỉ đọc, không sửa app, không mở PR.\n- [H2] Khi nhận mã việc, dùng `python3 context.py SEARCH-01` tại gốc. Thay mã bằng đúng mã nhận được. Không đoán task khác khi thiếu dữ liệu.\n- [H3] Mở chỉ dẫn tại app và module trước khi dùng tài liệu theo vai trò. Nếu nguồn mâu thuẫn, giữ điểm dừng và nêu điều cần làm rõ.\n- [H4] Chế độ A. Chỉ người dùng duyệt bước mới. Bản xem trước cho vai trò khác không thay đổi quyền hoặc tiến độ.\n- [H5] Yêu cầu đã duyệt xác định hành vi. Báo cáo test chỉ xác nhận ca đã chạy trên đúng phiên bản. Bài học là gợi ý.\n",
+        "app/AGENTS.md": "# Phạm vi app\n- [A1] Logic Swift nằm trong module Search. Đọc chỉ dẫn của module, đối chiếu đúng target và đường dẫn.\n- [A2] Không coi kiểm tra logic là bằng chứng UI hoặc bằng chứng đã tích hợp vào app.\n",
+        "app/Search/AGENTS.md": "# Phạm vi Search\n- [M1] SearchLab là ví dụ danh sách một truy vấn. Thành phần phân trang có hành vi khác và nằm ngoài phạm vi.\n- [M2] Từ gốc lab, lệnh kiểm tra logic là `python3 check_swift.py`. Đọc kết quả của latestRequest. Không tự ghi đè báo cáo của lần trước.\n",
+        "run/SEARCH-01/requirement.md": "# SEARCH-01 • Yêu cầu r2\n- [B1] Chỉ lần tìm mới nhất được cập nhật danh sách và lỗi. Xóa ô nhập phải trở về trạng thái ban đầu.\n- [B2] C5 • Gửi A₁ → B₂ → A₃, nhận A₃ → B₂ → A₁. Giữ A₃. Cùng từ khóa chưa đủ để xác định cùng một lần tìm.\n- [B3] Lỗi của lần gửi hiện hành vẫn phải hiển thị. Phạm vi chỉ gồm logic và test.\n",
+        "routes/review.md": "# Review độc lập\n- [Q1] Từ spec, dự đoán một phản ví dụ rồi đối chiếu source và test trước khi xem kết luận của người viết.\n- [Q2] Nêu tác động, đường dẫn và cách tái hiện. Không áp quy tắc của Search cho module khác.\n",
+        "app/guides/testing.md": "# Đối chiếu ca thử\n- [T1] Dùng Sources/main.swift để điều khiển thứ tự trả về. Ghi ID ca và kết quả, tránh sleep.\n- [T2] C1 thành công, C2 dữ liệu muộn, C3 lỗi muộn, C4 xóa, C5 lặp từ khóa, C6 lỗi hiện hành. Thiếu ca phải báo thiếu.\n- [T3] Lỗi biên dịch, sai target và lỗi assertion cần ba cách xử lý khác nhau. Giữ nguyên bằng chứng cũ để giải thích sự khác biệt.\n",
+        "knowledge/accepted.md": "# Kinh nghiệm đã duyệt trong ví dụ\n- [K1] Khi hiển thị đúng một lần tìm, kiểm tra cả dữ liệu và lỗi từ các request cũ trùng từ khóa.\n"
+      },
+      "refs": [
+        "app/Search/Sources/Search.swift",
+        "app/Search/Sources/main.swift"
+      ],
+      "all": 29,
+      "used": 18,
+      "needed": 16,
+      "extra": [
+        "H2",
+        "T3"
+      ],
+      "omitted": [
+        "app/guides/design.md",
+        "routes/resume.md",
+        "routes/plan.md",
+        "routes/implement.md",
+        "routes/verify.md"
+      ],
+      "evidence": "withheld"
+    }
+  ],
+  "trials": [
+    [
+      "Phiên mới, chỉ có mã task",
+      "passed"
+    ],
+    [
+      "Mã task không tồn tại",
+      "Dừng đối chiếu"
+    ],
+    [
+      "Task và checkpoint khác nhau",
+      "Dừng đối chiếu"
+    ],
+    [
+      "Thiếu hướng dẫn module",
+      "Dừng đối chiếu"
+    ],
+    [
+      "Spec đổi sau khi duyệt",
+      "Dừng đối chiếu"
+    ],
+    [
+      "Có override ngoài mẫu",
+      "Dừng đối chiếu"
+    ],
+    [
+      "Mất báo cáo",
+      "missing"
+    ],
+    [
+      "Sửa source sau khi test",
+      "stale"
+    ],
+    [
+      "Sửa test sau khi chạy",
+      "stale"
+    ],
+    [
+      "Sai target",
+      "wrong-target"
+    ],
+    [
+      "Chỉ chạy C1",
+      "incomplete"
+    ],
+    [
+      "Có C5 lỗi",
+      "failed"
+    ],
+    [
+      "Reviewer không nhận kết luận kiểm thử",
+      "withheld"
+    ],
+    [
+      "Khôi phục không cần file triển khai",
+      "passed"
+    ],
+    [
+      "Không có bài học nháp vẫn review được",
+      "withheld"
+    ],
+    [
+      "Đổi phê duyệt ngoài phạm vi mẫu",
+      "Dừng đối chiếu"
+    ]
+  ]
+}
