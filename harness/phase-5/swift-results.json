@@ -1,0 +1,55 @@
+{
+  "base": {
+    "C1": "pass",
+    "C2": "fail",
+    "C3": "fail",
+    "C4": "fail",
+    "C5": "fail",
+    "C6": "pass",
+    "C7": "fail"
+  },
+  "P1": {
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "pass",
+    "C6": "pass",
+    "C7": "pass"
+  },
+  "P2": {
+    "C8": "pass",
+    "C9": "pass"
+  },
+  "P3": {
+    "C10": "pass",
+    "C11": "fail",
+    "C12": "pass"
+  },
+  "P1+P3": {
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "pass",
+    "C6": "pass",
+    "C7": "pass",
+    "C10": "pass",
+    "C11": "pass",
+    "C12": "pass"
+  },
+  "P1+P2+P3": {
+    "C1": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "pass",
+    "C6": "pass",
+    "C7": "pass",
+    "C8": "pass",
+    "C9": "pass",
+    "C10": "pass",
+    "C11": "pass",
+    "C12": "pass"
+  }
+}

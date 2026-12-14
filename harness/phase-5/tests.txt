@@ -1,0 +1,37 @@
+test_01_groups (__main__.Planner.test_01_groups) ... ok
+test_02_plan_snapshot (__main__.Planner.test_02_plan_snapshot) ... ok
+test_03_unit_ids_and_paths (__main__.Planner.test_03_unit_ids_and_paths) ... ok
+test_04_approved_not_permission (__main__.Planner.test_04_approved_not_permission) ... ok
+test_05_merged (__main__.Planner.test_05_merged) ... ok
+test_06_stale_spec (__main__.Planner.test_06_stale_spec) ... ok
+test_07_new_source_without_ac (__main__.Planner.test_07_new_source_without_ac) ... ok
+test_08_dropped_id (__main__.Planner.test_08_dropped_id) ... ok
+test_09_cycle (__main__.Planner.test_09_cycle) ... ok
+test_10_cycle_after_grouping (__main__.Planner.test_10_cycle_after_grouping) ... ok
+test_11_unknown_dep (__main__.Planner.test_11_unknown_dep) ... ok
+test_12_unexplained_dep (__main__.Planner.test_12_unexplained_dep) ... ok
+test_13_shared_test_file (__main__.Planner.test_13_shared_test_file) ... ok
+test_14_bad_path (__main__.Planner.test_14_bad_path) ... ok
+test_15_no_test (__main__.Planner.test_15_no_test) ... ok
+test_16_missing_manual_check (__main__.Planner.test_16_missing_manual_check) ... ok
+test_17_duplicate_case (__main__.Planner.test_17_duplicate_case) ... ok
+test_18_unmapped_question (__main__.Planner.test_18_unmapped_question) ... ok
+test_19_replan_after_decision (__main__.Planner.test_19_replan_after_decision) ... ok
+test_20_different_answer (__main__.Planner.test_20_different_answer) ... ok
+test_21_plan_changed (__main__.Planner.test_21_plan_changed) ... ok
+test_22_wrong_merge_order (__main__.Planner.test_22_wrong_merge_order) ... ok
+test_23_question_unresolved (__main__.Planner.test_23_question_unresolved) ... ok
+test_24_cannot_merge_without_approval (__main__.Planner.test_24_cannot_merge_without_approval) ... ok
+test_25_transitive_grouping (__main__.Planner.test_25_transitive_grouping) ... ok
+test_26_small_request (__main__.Planner.test_26_small_request) ... ok
+test_27_duplicate_json (__main__.Planner.test_27_duplicate_json) ... ok
+test_28_missing_retry_edge (__main__.Planner.test_28_missing_retry_edge) ... ok
+test_29_reject_missing_dependency_from_evidence (__main__.Planner.test_29_reject_missing_dependency_from_evidence) ... ok
+test_30_reject_missing_result (__main__.Planner.test_30_reject_missing_result) ... ok
+test_31_combination (__main__.Planner.test_31_combination) ... ok
+test_32_missing_combination (__main__.Planner.test_32_missing_combination) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.009s
+
+OK

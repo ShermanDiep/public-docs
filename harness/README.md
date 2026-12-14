@@ -39,3 +39,5 @@ Phase 0 dừng ở quyết định thiết kế. Việc tạo nhánh và triển
 [Phase 3 · Bàn giao và khôi phục phiên](./phase-3/README.md) dùng hai clone Git cục bộ và 24 ca thử để kiểm tra quyền ghi, các thay đổi chưa commit và khả năng tiếp tục sau khi bị gián đoạn.
 
 [Phase 4 · Cấp phát và tái sử dụng clone iOS](./phase-4/README.md) thử chia năm clone cho nhiều task, kiểm tra hàng đợi, bảo vệ thay đổi chưa commit và build hai bản SearchLab với DerivedData riêng. Lab dùng thiết bị mô phỏng bằng nhãn.
+
+[Phase 5 · Lập kế hoạch PR](./phase-5/README.md) chia yêu cầu cho màn hình tìm kiếm Swift giả lập thành các PR, xác định phụ thuộc và mô phỏng quy trình duyệt kế hoạch. Lab có 32 ca Python và sáu tổ hợp Swift để đối chiếu.
