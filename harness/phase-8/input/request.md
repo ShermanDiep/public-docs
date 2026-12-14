@@ -1,0 +1,1 @@
+Trên màn hình tìm kiếm iOS, giới hạn số lượt bấm Retry để tránh thử mãi. Mỗi lượt tìm được thử lại tối đa hai lần. Nếu lần thứ hai vẫn lỗi, hiện “Limit reached” và ẩn Retry. Khi tìm mới, kể cả cùng từ khóa, cấp lại hai lượt. Giữ nguyên hành vi bỏ qua lỗi cũ, xóa về Idle và hiển thị kết quả nếu lần cuối thành công. Khi đang tải không hiển thị Retry hoặc thông báo hết lượt.

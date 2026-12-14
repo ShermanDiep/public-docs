@@ -1,0 +1,15 @@
+{
+ "task": "SEARCH-08", "source_sha256": "d365b216fa39e085a702831f17d8c9eaa448a9cf8617132daec08a8708446396",
+ "outside": ["Đổi API", "Đổi định danh trợ năng", "Đổi bộ đếm tích lũy trên màn hình kiểm tra"],
+ "questions": {},
+ "criteria": [
+  {"id":"A1","source":"S1","behavior":"Chỉ cho hai lần thử lại. Sau lỗi lần hai phải ẩn Retry và hiện Limit reached.",
+   "files":["Sources/Search.swift","Sources/Retry.swift","Sources/SearchApp.swift","Logic/Limit.swift","Logic/main.swift","UITests/SearchUITests.swift"],
+   "needs":[],"after":{},"tests":{"C13":"Từ chối lần thứ ba sau hai lỗi","C14":"Không tiêu lượt cho thao tác khi đang tải"},
+   "manual":"U15 kiểm tra lần lỗi cuối và thao tác tìm lại.","review":"Đếm lần thử được chấp nhận, không đếm callback lỗi.","stop":"Dừng khi phải thay đổi API hoặc nới test."},
+  {"id":"A2","source":"S2","behavior":"Lượt tìm mới được cấp lại hai lần thử. Xóa vô hiệu hóa phản hồi cũ và vẫn cho phép thành công ở lần thử cuối.",
+   "files":["Sources/Search.swift","Sources/Retry.swift","Sources/SearchApp.swift","Logic/Limit.swift","Logic/main.swift","UITests/SearchUITests.swift"],
+   "needs":[],"after":{},"tests":{"C15":"Tìm cùng từ khóa sau khi hết lượt và phản hồi cũ về muộn","C16":"Lần thử cuối thành công và Clear khi có phản hồi đang chờ"},
+   "manual":"U16 xác nhận lần thử cuối thành công.","review":"Phân biệt submit mới và retry nội bộ dù chuỗi giống nhau.","stop":"Dừng nếu phải sửa hợp đồng test cũ."}
+ ]
+}

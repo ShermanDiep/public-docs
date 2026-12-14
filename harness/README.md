@@ -45,3 +45,5 @@ Phase 0 dừng ở quyết định thiết kế. Việc tạo nhánh và triển
 [Phase 6 · Kiểm chứng P3 trước khi review](./phase-6/README.md) đối chiếu phiên bản mã Swift với báo cáo kiểm thử logic và giao diện, rồi mô phỏng duyệt bằng chứng và review độc lập. Có thể phát lại tám tình huống bằng Python mà không cần Xcode.
 
 [Phase 7 · Điều phối sửa lỗi U11](./phase-7/README.md) phát lại bảy tình huống sửa lỗi Retry trên màn hình tìm kiếm giả lập. Lab thực hành giới hạn vòng sửa, kiểm chứng bằng ca đối chứng, bàn giao phiên và chờ duyệt trước khi tiếp tục.
+
+[Phase 8 · Từ spec đến bản nháp PR](./phase-8/README.md) thực hành lập kế hoạch, cấp clone Git cục bộ, kiểm chứng và bàn giao phiên với tính năng Retry trên app tìm kiếm giả lập. Hai demo Python phát lại luồng đi thẳng đến bản nháp PR và luồng phát hiện lỗi rồi sửa.

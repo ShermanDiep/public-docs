@@ -1,0 +1,37 @@
+test_01_roles (__main__.Contracts.test_01_roles) ... ok
+test_02_plan (__main__.Contracts.test_02_plan) ... ok
+test_03_baseline (__main__.Contracts.test_03_baseline) ... ok
+test_04_partial (__main__.Contracts.test_04_partial) ... ok
+test_05_good (__main__.Contracts.test_05_good) ... ok
+test_06_stale_ui (__main__.Contracts.test_06_stale_ui) ... ok
+test_07_missing_or_skipped (__main__.Contracts.test_07_missing_or_skipped) ... ok
+test_08_no_ui (__main__.Contracts.test_08_no_ui) ... ok
+test_09_budget (__main__.Contracts.test_09_budget) ... ok
+test_10_review_gate (__main__.Contracts.test_10_review_gate) ... ok
+test_11_review_gap (__main__.Contracts.test_11_review_gap) ... ok
+test_12_unknown_proposal (__main__.Contracts.test_12_unknown_proposal) ... ok
+test_13_does_not_allocate_before_approval (__main__.Integration.test_13_does_not_allocate_before_approval) ... ok
+test_14_multiple_tasks (__main__.Integration.test_14_multiple_tasks) ... ok
+test_15_pool_fifo (__main__.Integration.test_15_pool_fifo) ... ok
+test_16_wrong_branch (__main__.Integration.test_16_wrong_branch) ... ok
+test_17_untracked_file (__main__.Integration.test_17_untracked_file) ... ok
+test_18_staged_only (__main__.Integration.test_18_staged_only) ... ok
+test_19_protected_test (__main__.Integration.test_19_protected_test) ... ok
+test_20_expired_lease (__main__.Integration.test_20_expired_lease) ... ok
+test_21_bad_checkpoint (__main__.Integration.test_21_bad_checkpoint) ... ok
+test_22_context_drift (__main__.Integration.test_22_context_drift) ... ok
+test_23_resume_keeps_budget (__main__.Integration.test_23_resume_keeps_budget) ... ok
+test_24_repeat_patch (__main__.Integration.test_24_repeat_patch) ... ok
+test_25_approval_replay (__main__.Integration.test_25_approval_replay) ... ok
+test_26_parallel_resume (__main__.Integration.test_26_parallel_resume) ... ok
+test_27_recover (__main__.Integration.test_27_recover) ... ok
+test_28_broken_evidence_preserves_budget (__main__.Integration.test_28_broken_evidence_preserves_budget) ... ok
+test_29_archived_result_changed (__main__.Integration.test_29_archived_result_changed) ... ok
+test_30_stop_at_draft (__main__.Integration.test_30_stop_at_draft) ... ok
+test_31_interrupted_after_save (__main__.Integration.test_31_interrupted_after_save) ... ok
+test_32_existing_draft_not_overwritten (__main__.Integration.test_32_existing_draft_not_overwritten) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 6.804s
+
+OK

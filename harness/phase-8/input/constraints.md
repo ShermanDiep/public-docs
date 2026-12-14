@@ -1,0 +1,1 @@
+Phạm vi viết của người thực hiện là ba file Swift trong app/Sources. Giữ nguyên các thao tác giả lập, nhãn, định danh và bộ đếm Retries tích lũy trong UI. Không coi bộ đếm hiển thị là ngân sách cho mỗi lượt tìm. Người kiểm thử quản lý riêng các ca kiểm tra, giữ nguyên những ca cũ. Không thao tác mạng, không commit hoặc tạo PR thật cho ví dụ này.

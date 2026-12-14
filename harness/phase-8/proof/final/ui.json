@@ -1,0 +1,15 @@
+{
+  "cases": {
+    "U10": "pass",
+    "U11": "pass",
+    "U12": "pass",
+    "U13": "pass",
+    "U14": "pass",
+    "U15": "pass",
+    "U16": "pass"
+  },
+  "kind": "ui",
+  "snapshot": "fb3211648690ea19ad5fe086b660f28b899610e3c0b2695022d6a30efdc73859",
+  "target": "SearchLab/SEARCH-08/P1",
+  "tool": "xcodebuild+xcresulttool"
+}

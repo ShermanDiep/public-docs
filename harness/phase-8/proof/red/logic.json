@@ -1,0 +1,22 @@
+{
+  "cases": {
+    "C1": "pass",
+    "C10": "pass",
+    "C11": "pass",
+    "C12": "pass",
+    "C13": "fail",
+    "C14": "fail",
+    "C15": "fail",
+    "C16": "pass",
+    "C2": "pass",
+    "C3": "pass",
+    "C4": "pass",
+    "C5": "pass",
+    "C6": "pass",
+    "C7": "pass"
+  },
+  "kind": "logic",
+  "snapshot": "a9e4834db2d14be88df254ebb3247d7d048cf272de420260858e3ebf07821ede",
+  "target": "SearchLab/SEARCH-08/P1",
+  "tool": "swiftc"
+}
