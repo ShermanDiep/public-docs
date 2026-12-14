@@ -1,10 +1,10 @@
-# Đánh giá Harness trước khi nâng cấp
+# Harness · Đánh giá hiện trạng và triển khai V2
 
 **[Mở hướng dẫn Phase 0 cho agent](./PHASE-0.md)** · [Bài đọc về Harness Engineering trên mobile](./overview.md) · [Năm prompt thực hành](./Harness-mobile-prompts.md)
 
 Phase 0 giúp người duy trì biết phần nào đang tiết kiệm công sức, phần nào gây lỗi lặp lại và phần nào chưa có đủ bằng chứng để thay đổi. Kết quả là bản đánh giá hiện trạng và danh sách quyết định cần duyệt cho phiên bản tiếp theo.
 
-**Đã xong Phase 0?** Mở [17 prompt triển khai Harness V2](./HARNESS-V2-PROMPTS.md). Bắt đầu ở bước 01 để đối chiếu các quyết định đã duyệt. Đến bước 08, bạn có thể thử chia một spec iOS thành kế hoạch PR trước khi sửa app.
+**Đã xong Phase 0?** Dùng [prompt khởi đầu](#prompt-khởi-đầu-cho-harness-v2) để triển khai từng bước. Bạn có thể xem trước [lộ trình 17 bước](#lộ-trình-triển-khai-harness-v2) hoặc [các mốc dùng thử](#khi-nào-có-thể-bắt-đầu-sử-dụng-v2).
 
 ## Prompt khởi đầu cho Harness V2
 
@@ -40,7 +40,45 @@ Nếu không đọc được tài liệu, hãy báo lại cho tôi.
 Bây giờ hãy thực hiện Step 01 và dừng để tôi review.
 ~~~
 
-Ở bước 06, mở chat mới để thử khôi phục tiến độ. Ở bước 08, chuẩn bị một spec iOS để đánh giá kế hoạch chia PR.
+## Lộ trình triển khai Harness V2
+
+Mỗi dòng tương ứng với một bước trong [bộ 17 prompt](./HARNESS-V2-PROMPTS.md). Các mốc M1–M8 nhóm công việc theo mục tiêu triển khai. Các bài thực hành ở cuối trang có thứ tự riêng.
+
+| Bước | Mốc | Công việc giao cho agent |
+|---|---|---|
+| 01 | M1 | Đối chiếu kết quả Phase 0 với phiên bản hiện tại và xác nhận các quyết định đã duyệt. |
+| 02 | M1 | Đề xuất thiết kế V2, xác định quy tắc cần giữ và chọn thay đổi đầu tiên. |
+| 03 | M1 | Tạo nhánh `harness-v2` từ phiên bản đã duyệt và giữ V1 hoạt động. |
+| 04 | M1 | Nhận yêu cầu qua chat và phân biệt yêu cầu phát triển, làm rõ spec hoặc chỉ review. |
+| 05 | M2 | Lưu trạng thái, bằng chứng và quyết định đang chờ cho từng task. |
+| 06 | M2 | Khôi phục task mẫu trong chat mới và kiểm tra xem agent có tiếp tục đúng bước không. |
+| 07 | M3 | Phân tích spec, xác định tiêu chí nghiệm thu và chia PR theo hành vi có thể kiểm chứng. |
+| **08** | **M3** | **Thử lập kế hoạch PR cho một spec iOS thật. Dừng trước khi sửa app.** |
+| 09 | M4 | Thiết kế cách cấp, giữ và tái sử dụng clone cho nhiều task đồng thời. |
+| 10 | M4 | Triển khai và thử cơ chế quản lý clone trên repo mẫu. |
+| 11 | M5 | Phân công agent điều phối và các subagent, chọn model cho từng vai trò. |
+| 12 | M6 | Kiểm tra bằng chứng test và chặn báo hoàn thành khi kết quả thiếu hoặc đã cũ. |
+| 13 | M6 | Thử vòng sửa lỗi có giới hạn, kiểm tra lại sau mỗi lượt và dừng khi hết lượt. |
+| 14 | M7 | Chọn một PR iOS nhỏ, trình phạm vi sửa và kế hoạch kiểm thử để duyệt. |
+| 15 | M7 | Triển khai thay đổi đã duyệt và chạy test. Chờ duyệt riêng từng chặng. |
+| 16 | M7 | Review độc lập, soạn bản nháp PR và so sánh với số liệu Phase 0. |
+| 17 | M8 | **Tùy chọn.** Phân tích PR cũ và đề xuất một câu hỏi review hoặc ca kiểm thử để duyệt. |
+
+## Khi nào có thể bắt đầu sử dụng V2?
+
+**Bước 08 là mốc nên thử đầu tiên với một spec iOS thật.** Ghi lại thời gian chuẩn bị, số lần phải nhắc agent, số PR phải chia lại và tiêu chí bị bỏ sót. Nếu bạn vẫn phải tự chia phần lớn công việc, hãy điều chỉnh bước 07 rồi thử lại trước khi thêm agent.
+
+| Sau khi đạt bước | Bạn có thể thử | Cách kiểm tra |
+|---|---|---|
+| 04 | Giao việc trực tiếp qua chat. | Gửi một yêu cầu chỉ review và kiểm tra xem agent có giữ đúng phạm vi không. |
+| 06 | Tiếp tục công việc trong chat mới. | Chỉ gửi mã task mẫu. Agent cần nêu đúng quyết định đang chờ và không chạy lại việc đã xong. |
+| **08** | **Nhận kế hoạch PR và test case từ spec iOS.** | **Đối chiếu từng yêu cầu với tiêu chí nghiệm thu, PR dự kiến và ca kiểm thử.** |
+| 10 | Quản lý nhiều task trên repo mẫu. | Cho sáu task xin năm clone. Task thứ sáu phải chờ và thay đổi đang làm dở phải được giữ nguyên. |
+| 13 | Thử điều phối, kiểm chứng và sửa lỗi trên dữ liệu mẫu. | Kiểm tra agent có từ chối báo cáo cũ và dừng khi hết lượt sửa không. |
+| 16 | Đánh giá toàn bộ quy trình trên một thay đổi iOS thật. | Đối chiếu diff, kết quả test, review độc lập và bản nháp PR. So sánh thời gian review và sửa lỗi với Phase 0. |
+| 17 | Đánh giá bài học rút ra từ lịch sử PR. | Nếu có PR đối chứng, kiểm tra lỗi phát hiện đúng, lỗi bỏ sót và báo sai trước khi duyệt quy tắc mới. |
+
+Ở bước 15, agent chỉ được sửa app trong phạm vi đã duyệt. Bước 16 dừng ở bản nháp PR. Ở bước 17, mọi đề xuất thay đổi quy tắc đều cần được duyệt riêng.
 
 ## Bắt đầu Phase 0
 
