@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 4 · Năm clone iOS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#163638;background:#f3f6f4}main{max-width:1040px;margin:auto;padding:30px 22px}
+header,.controls,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,.kicker,th{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:#476665}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,38px);letter-spacing:-.04em}h2{font-size:clamp(22px,3vw,30px);line-height:1.25;margin:6px 0 10px}
+button{border:1px solid #c8d7d1;border-radius:9px;background:white;color:#10383b;font:inherit;font-weight:600;padding:8px 16px;cursor:pointer}
+button:hover{border-color:#126758}button:disabled{opacity:.5;cursor:default}button:focus-visible{outline:3px solid #e99736}
+#nav{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:19px 0 12px}#nav button{padding:7px 0}
+#nav [aria-current=true],#next{background:#13584f;color:white}
+article{background:#10383b;color:white;border-radius:17px;padding:20px 24px;min-height:155px}
+article small{color:#93dfce}article p{max-width:820px;color:#ecf7f6}#meter{font-variant-numeric:tabular-nums}
+.panel{background:white;border:1px solid #d8e4df;border-radius:15px;margin:14px 0;overflow:hidden}
+table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}td,th{padding:12px 16px;border-bottom:1px solid #e2ebe7}
+th{background:#f9fbfa}tr:last-child td{border-bottom:0}td,code{font:14px/1.5 ui-monospace,monospace}
+td:nth-child(2){font-weight:700}td:nth-child(3){font:14px system-ui}tr.ready td:nth-child(3){color:#11634a}
+tr.paused{background:#fff6df;color:#85501b}tr.free{color:#637675}tr.blocked{background:#fff0e9;color:#8c3415}
+.queue{border-top:1px solid #d8e4df;padding:14px 16px;background:#f9fbfa}#queue{font-weight:600}
+details{margin-top:20px;color:#395b5b}summary{cursor:pointer;font-weight:600}details code{display:block;overflow-wrap:anywhere;margin:8px 0}
+footer{margin-top:16px;font-size:14px;color:#4b6565}
+@media(max-width:760px){main{padding:18px 12px}article{padding:17px}#nav{grid-template-columns:repeat(5,1fr)}thead{display:none}tr{display:grid;grid-template-columns:1fr 1.35fr 1.1fr;padding:10px;border-bottom:1px solid #d8e4df}td{padding:1px;border:0;font-size:12px}td:nth-child(3){font-size:12px;text-align:right}td:nth-child(4){grid-column:1/3}td:nth-child(5){text-align:right}td:nth-child(4):before{content:'DD · '}td:nth-child(5):empty:before{content:'—'}button{font-size:14px;padding:9px 12px}}
+</style>
+<main>
+<header><div><div class="kicker">Harness V2 · Lab 04 / iOS</div><h1>Chia sẻ năm clone iOS</h1></div><small>Ngoại tuyến · Bản ghi thử nghiệm</small></header>
+<nav id="nav" aria-label="Chọn mốc"></nav>
+<article aria-live="polite"><div class="row"><small id="count"></small><small id="meter"></small></div><h2 id="title"></h2><p id="desc"></p></article>
+<section class="panel">
+<table aria-label="Tài nguyên theo task"><thead><tr><th>Clone</th><th>Task</th><th>Trạng thái</th><th>DerivedData</th><th>Thiết bị giả lập</th></tr></thead><tbody id="cards"></tbody></table>
+<div class="queue row"><small>Hàng đợi clone · đến trước nhận trước</small><span id="queue"></span></div>
+</section>
+<div class="controls"><button id="prev">← Quay lại</button><button id="next">Mốc tiếp →</button></div>
+<details id="builds"><summary>Đường dẫn hai sản phẩm build đã kiểm tra</summary><div id="paths"></div></details>
+<footer>Chọn số để xem từng mốc. Clone và sản phẩm build được tạo thật trong thư mục tạm. Hai nhãn demo-sim chỉ mô phỏng quyền dùng thiết bị. Trang này không chạy lệnh hoặc điều khiển simulator.</footer>
+</main>
+<script>
+const {steps,builds}={
+  "steps": [
+    {
+      "title": "Khởi tạo",
+      "description": "Có 5 vị trí. Chưa tạo clone iOS nào.",
+      "queue": [],
+      "slots": {
+        "ios-01": {
+          "task": null,
+          "epoch": 0,
+          "status": "free"
+        },
+        "ios-02": {
+          "task": null,
+          "epoch": 0,
+          "status": "free"
+        },
+        "ios-03": {
+          "task": null,
+          "epoch": 0,
+          "status": "free"
+        },
+        "ios-04": {
+          "task": null,
+          "epoch": 0,
+          "status": "free"
+        },
+        "ios-05": {
+          "task": null,
+          "epoch": 0,
+          "status": "free"
+        }
+      }
+    },
+    {
+      "title": "Hai task nhận clone",
+      "description": "Search và Checkout cùng dùng code mẫu. Mỗi việc có nhánh, số cấp phát và thư mục build riêng.",
+      "queue": [],
+      "slots": {
+        "ios-01": {
+          "task": "SEARCH-01",
+          "epoch": 1,
+          "status": "ready",
+          "branch": "lab/SEARCH-01-1",
+          "derived": "build/ios-01/run-1",
+          "sim": null,
+          "building": false
+        },
+        "ios-02": {
+          "task": "CHECKOUT-02",
+          "epoch": 2,
+          "status": "ready",
+          "branch": "lab/CHECKOUT-02-2",
+          "derived": "build/ios-02/run-2",
+          "sim": null,
+          "building": false
+        },
+        "ios-03": {
+          "task": null,
+          "epoch": 0,
+          "status": "free"
+        },
+        "ios-04": {
+          "task": null,
+          "epoch": 0,
+          "status": "free"
+        },
+        "ios-05": {
+          "task": null,
+          "epoch": 0,
+          "status": "free"
+        }
+      }
+    },
+    {
+      "title": "Hai build hoàn thành",
+      "description": "Hai lệnh build chạy đồng thời. Cả hai tạo libSearchLab.a dưới DerivedData riêng cho từng lượt cấp phát.",
+      "queue": [],
+      "slots": {
+        "ios-01": {
+          "task": "SEARCH-01",
+          "epoch": 1,
+          "status": "ready",
+          "branch": "lab/SEARCH-01-1",
+          "derived": "build/ios-01/run-1",
+          "sim": null,
+          "building": false
+        },
+        "ios-02": {
+          "task": "CHECKOUT-02",
+          "epoch": 2,
+          "status": "ready",
+          "branch": "lab/CHECKOUT-02-2",
+          "derived": "build/ios-02/run-2",
+          "sim": null,
+          "building": false
+        },
+        "ios-03": {
+          "task": null,
+          "epoch": 0,
+          "status": "free"
+        },
+        "ios-04": {
+          "task": null,
+          "epoch": 0,
+          "status": "free"
+        },
+        "ios-05": {
+          "task": null,
+          "epoch": 0,
+          "status": "free"
+        }
+      }
+    },
+    {
+      "title": "Hai yêu cầu chờ",
+      "description": "Đủ 5 clone. INBOX-06 tới trước DETAIL-07.",
+      "queue": [
+        "INBOX-06",
+        "DETAIL-07"
+      ],
+      "slots": {
+        "ios-01": {
+          "task": "SEARCH-01",
+          "epoch": 1,
+          "status": "ready",
+          "branch": "lab/SEARCH-01-1",
+          "derived": "build/ios-01/run-1",
+          "sim": null,
+          "building": false
+        },
+        "ios-02": {
+          "task": "CHECKOUT-02",
+          "epoch": 2,
+          "status": "ready",
+          "branch": "lab/CHECKOUT-02-2",
+          "derived": "build/ios-02/run-2",
+          "sim": null,
+          "building": false
+        },
+        "ios-03": {
+          "task": "CART-03",
+          "epoch": 3,
+          "status": "ready",
+          "branch": "lab/CART-03-3",
+          "derived": "build/ios-03/run-3",
+          "sim": null,
+          "building": false
+        },
+        "ios-04": {
+          "task": "PROFILE-04",
+          "epoch": 4,
+          "status": "ready",
+          "branch": "lab/PROFILE-04-4",
+          "derived": "build/ios-04/run-4",
+          "sim": null,
+          "building": false
+        },
+        "ios-05": {
+          "task": "HISTORY-05",
+          "epoch": 5,
+          "status": "ready",
+          "branch": "lab/HISTORY-05-5",
+          "derived": "build/ios-05/run-5",
+          "sim": null,
+          "building": false
+        }
+      }
+    },
+    {
+      "title": "Tạm dừng Search",
+      "description": "Tạm dừng giữ nguyên clone. Hàng đợi không lấy chỗ của một phiên đang dở.",
+      "queue": [
+        "INBOX-06",
+        "DETAIL-07"
+      ],
+      "slots": {
+        "ios-01": {
+          "task": "SEARCH-01",
+          "epoch": 1,
+          "status": "paused",
+          "branch": "lab/SEARCH-01-1",
+          "derived": "build/ios-01/run-1",
+          "sim": null,
+          "building": false
+        },
+        "ios-02": {
+          "task": "CHECKOUT-02",
+          "epoch": 2,
+          "status": "ready",
+          "branch": "lab/CHECKOUT-02-2",
+          "derived": "build/ios-02/run-2",
+          "sim": null,
+          "building": false
+        },
+        "ios-03": {
+          "task": "CART-03",
+          "epoch": 3,
+          "status": "ready",
+          "branch": "lab/CART-03-3",
+          "derived": "build/ios-03/run-3",
+          "sim": null,
+          "building": false
+        },
+        "ios-04": {
+          "task": "PROFILE-04",
+          "epoch": 4,
+          "status": "ready",
+          "branch": "lab/PROFILE-04-4",
+          "derived": "build/ios-04/run-4",
+          "sim": null,
+          "building": false
+        },
+        "ios-05": {
+          "task": "HISTORY-05",
+          "epoch": 5,
+          "status": "ready",
+          "branch": "lab/HISTORY-05-5",
+          "derived": "build/ios-05/run-5",
+          "sim": null,
+          "building": false
+        }
+      }
+    },
+    {
+      "title": "Đủ 2 thiết bị mô phỏng",
+      "description": "PROFILE-04 chờ thiết bị. Task vẫn giữ clone. Thiết bị trong ví dụ chỉ là nhãn, không tác động CoreSimulator.",
+      "queue": [
+        "INBOX-06",
+        "DETAIL-07"
+      ],
+      "slots": {
+        "ios-01": {
+          "task": "SEARCH-01",
+          "epoch": 1,
+          "status": "paused",
+          "branch": "lab/SEARCH-01-1",
+          "derived": "build/ios-01/run-1",
+          "sim": null,
+          "building": false
+        },
+        "ios-02": {
+          "task": "CHECKOUT-02",
+          "epoch": 2,
+          "status": "ready",
+          "branch": "lab/CHECKOUT-02-2",
+          "derived": "build/ios-02/run-2",
+          "sim": "demo-sim-1",
+          "building": false
+        },
+        "ios-03": {
+          "task": "CART-03",
+          "epoch": 3,
+          "status": "ready",
+          "branch": "lab/CART-03-3",
+          "derived": "build/ios-03/run-3",
+          "sim": "demo-sim-2",
+          "building": false
+        },
+        "ios-04": {
+          "task": "PROFILE-04",
+          "epoch": 4,
+          "status": "ready",
+          "branch": "lab/PROFILE-04-4",
+          "derived": "build/ios-04/run-4",
+          "sim": null,
+          "building": false
+        },
+        "ios-05": {
+          "task": "HISTORY-05",
+          "epoch": 5,
+          "status": "ready",
+          "branch": "lab/HISTORY-05-5",
+          "derived": "build/ios-05/run-5",
+          "sim": null,
+          "building": false
+        }
+      }
+    },
+    {
+      "title": "Trả thiết bị trước",
+      "description": "Checkout nhả thiết bị. Profile xin lại và nhận được thiết bị vừa trả.",
+      "queue": [
+        "INBOX-06",
+        "DETAIL-07"
+      ],
+      "slots": {
+        "ios-01": {
+          "task": "SEARCH-01",
+          "epoch": 1,
+          "status": "paused",
+          "branch": "lab/SEARCH-01-1",
+          "derived": "build/ios-01/run-1",
+          "sim": null,
+          "building": false
+        },
+        "ios-02": {
+          "task": "CHECKOUT-02",
+          "epoch": 2,
+          "status": "ready",
+          "branch": "lab/CHECKOUT-02-2",
+          "derived": "build/ios-02/run-2",
+          "sim": null,
+          "building": false
+        },
+        "ios-03": {
+          "task": "CART-03",
+          "epoch": 3,
+          "status": "ready",
+          "branch": "lab/CART-03-3",
+          "derived": "build/ios-03/run-3",
+          "sim": "demo-sim-2",
+          "building": false
+        },
+        "ios-04": {
+          "task": "PROFILE-04",
+          "epoch": 4,
+          "status": "ready",
+          "branch": "lab/PROFILE-04-4",
+          "derived": "build/ios-04/run-4",
+          "sim": "demo-sim-1",
+          "building": false
+        },
+        "ios-05": {
+          "task": "HISTORY-05",
+          "epoch": 5,
+          "status": "ready",
+          "branch": "lab/HISTORY-05-5",
+          "derived": "build/ios-05/run-5",
+          "sim": null,
+          "building": false
+        }
+      }
+    },
+    {
+      "title": "Từ chối trả clone có file mới",
+      "description": "HISTORY-05 có Pending.swift chưa commit. Harness giữ task và file trên ổ đĩa.",
+      "queue": [
+        "INBOX-06",
+        "DETAIL-07"
+      ],
+      "slots": {
+        "ios-01": {
+          "task": "SEARCH-01",
+          "epoch": 1,
+          "status": "paused",
+          "branch": "lab/SEARCH-01-1",
+          "derived": "build/ios-01/run-1",
+          "sim": null,
+          "building": false
+        },
+        "ios-02": {
+          "task": "CHECKOUT-02",
+          "epoch": 2,
+          "status": "ready",
+          "branch": "lab/CHECKOUT-02-2",
+          "derived": "build/ios-02/run-2",
+          "sim": null,
+          "building": false
+        },
+        "ios-03": {
+          "task": "CART-03",
+          "epoch": 3,
+          "status": "ready",
+          "branch": "lab/CART-03-3",
+          "derived": "build/ios-03/run-3",
+          "sim": "demo-sim-2",
+          "building": false
+        },
+        "ios-04": {
+          "task": "PROFILE-04",
+          "epoch": 4,
+          "status": "ready",
+          "branch": "lab/PROFILE-04-4",
+          "derived": "build/ios-04/run-4",
+          "sim": "demo-sim-1",
+          "building": false
+        },
+        "ios-05": {
+          "task": "HISTORY-05",
+          "epoch": 5,
+          "status": "ready",
+          "branch": "lab/HISTORY-05-5",
+          "derived": "build/ios-05/run-5",
+          "sim": null,
+          "building": false
+        }
+      }
+    },
+    {
+      "title": "Chỗ trống dành cho đầu hàng",
+      "description": "Checkout đã trả ios-02. DETAIL-07 thử xin sớm nhưng vẫn phải đợi INBOX-06.",
+      "queue": [
+        "INBOX-06",
+        "DETAIL-07"
+      ],
+      "slots": {
+        "ios-01": {
+          "task": "SEARCH-01",
+          "epoch": 1,
+          "status": "paused",
+          "branch": "lab/SEARCH-01-1",
+          "derived": "build/ios-01/run-1",
+          "sim": null,
+          "building": false
+        },
+        "ios-02": {
+          "task": null,
+          "epoch": 2,
+          "status": "free"
+        },
+        "ios-03": {
+          "task": "CART-03",
+          "epoch": 3,
+          "status": "ready",
+          "branch": "lab/CART-03-3",
+          "derived": "build/ios-03/run-3",
+          "sim": "demo-sim-2",
+          "building": false
+        },
+        "ios-04": {
+          "task": "PROFILE-04",
+          "epoch": 4,
+          "status": "ready",
+          "branch": "lab/PROFILE-04-4",
+          "derived": "build/ios-04/run-4",
+          "sim": "demo-sim-1",
+          "building": false
+        },
+        "ios-05": {
+          "task": "HISTORY-05",
+          "epoch": 5,
+          "status": "ready",
+          "branch": "lab/HISTORY-05-5",
+          "derived": "build/ios-05/run-5",
+          "sim": null,
+          "building": false
+        }
+      }
+    },
+    {
+      "title": "Dùng lại ios-02",
+      "description": "INBOX-06 xin lại và nhận ios-02. Thư mục build mới không trùng với của Checkout. DETAIL-07 vẫn chờ.",
+      "queue": [
+        "DETAIL-07"
+      ],
+      "slots": {
+        "ios-01": {
+          "task": "SEARCH-01",
+          "epoch": 1,
+          "status": "paused",
+          "branch": "lab/SEARCH-01-1",
+          "derived": "build/ios-01/run-1",
+          "sim": null,
+          "building": false
+        },
+        "ios-02": {
+          "task": "INBOX-06",
+          "epoch": 6,
+          "status": "ready",
+          "branch": "lab/INBOX-06-6",
+          "derived": "build/ios-02/run-6",
+          "sim": null,
+          "building": false
+        },
+        "ios-03": {
+          "task": "CART-03",
+          "epoch": 3,
+          "status": "ready",
+          "branch": "lab/CART-03-3",
+          "derived": "build/ios-03/run-3",
+          "sim": "demo-sim-2",
+          "building": false
+        },
+        "ios-04": {
+          "task": "PROFILE-04",
+          "epoch": 4,
+          "status": "ready",
+          "branch": "lab/PROFILE-04-4",
+          "derived": "build/ios-04/run-4",
+          "sim": "demo-sim-1",
+          "building": false
+        },
+        "ios-05": {
+          "task": "HISTORY-05",
+          "epoch": 5,
+          "status": "ready",
+          "branch": "lab/HISTORY-05-5",
+          "derived": "build/ios-05/run-5",
+          "sim": null,
+          "building": false
+        }
+      }
+    }
+  ],
+  "builds": [
+    {
+      "task": "SEARCH-01",
+      "slot": "ios-01",
+      "artifact": "build/ios-01/run-1/Build/Products/Debug-iphonesimulator/libSearchLab.a",
+      "build": "passed"
+    },
+    {
+      "task": "CHECKOUT-02",
+      "slot": "ios-02",
+      "artifact": "build/ios-02/run-2/Build/Products/Debug-iphonesimulator/libSearchLab.a",
+      "build": "passed"
+    }
+  ]
+}
+;
+const $=id=>document.getElementById(id);
+const labels={ready:"Sẵn sàng",paused:"Tạm dừng",free:"Trống"};
+let pos=0;
+function child(parent,tag,text){
+ const el=document.createElement(tag);el.textContent=text;parent.appendChild(el);return el
+}
+const buttons=steps.map((s,i)=>{
+ const b=child($('nav'),'button',String(i+1).padStart(2,'0'));b.title=s.title;b.setAttribute('aria-label',(i+1)+' · '+s.title);
+ b.onclick=()=>render(i);return b
+});
+builds.forEach(b=>child($('paths'),'code',b.task+' · '+b.artifact));
+function render(i){
+ pos=i;const s=steps[i];const rows=Object.entries(s.slots);
+ $('count').textContent='Mốc '+(i+1)+' / '+steps.length;
+ $('meter').textContent=rows.filter(([,r])=>r.task).length+'/5 clone đang giữ · '+rows.filter(([,r])=>r.sim).length+'/2 thiết bị';
+ $('title').textContent=s.title;$('desc').textContent=s.description;
+ $('queue').textContent=s.queue.length?s.queue.join('  →  '):'Trống';
+ $('cards').replaceChildren();
+ rows.forEach(([name,r])=>{
+  const blocked=i===7&&r.task==='HISTORY-05';
+  const tr=child($('cards'),'tr','');tr.className=blocked?'blocked':r.status;
+  [name,r.task||'—',blocked?'Giữ file mới':labels[r.status],r.derived||'—',r.sim||'—'].forEach(t=>child(tr,'td',t));
+ });
+ buttons.forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));
+ $('builds').hidden=i<2;$('prev').disabled=i===0;$('next').textContent=i===steps.length-1?'Xem lại ↻':'Mốc tiếp →';
+}
+$('prev').onclick=()=>render(Math.max(0,pos-1));
+$('next').onclick=()=>render((pos+1)%steps.length);
+render(0);
+</script>
+</html>

@@ -1,0 +1,27 @@
+test_01_lazy (__main__.PoolTests.test_01_lazy) ... ok
+test_02_idempotent (__main__.PoolTests.test_02_idempotent) ... ok
+test_03_twelve_clients (__main__.PoolTests.test_03_twelve_clients) ... ok
+test_04_same_task (__main__.PoolTests.test_04_same_task) ... ok
+test_05_fifo_retry (__main__.PoolTests.test_05_fifo_retry) ... ok
+test_06_cancel_waiter (__main__.PoolTests.test_06_cancel_waiter) ... ok
+test_07_dirty_tracked (__main__.PoolTests.test_07_dirty_tracked) ... ok
+test_08_new_file (__main__.PoolTests.test_08_new_file) ... ok
+test_09_staged (__main__.PoolTests.test_09_staged) ... ok
+test_10_preserve_commit (__main__.PoolTests.test_10_preserve_commit) ... ok
+test_11_wrong_branch (__main__.PoolTests.test_11_wrong_branch) ... ok
+test_12_paused (__main__.PoolTests.test_12_paused) ... ok
+test_13_reuse_directory_isolation (__main__.PoolTests.test_13_reuse_directory_isolation) ... ok
+test_14_stale_command_after_move (__main__.PoolTests.test_14_stale_command_after_move) ... ok
+test_15_build_lock (__main__.PoolTests.test_15_build_lock) ... ok
+test_16_sim_release (__main__.PoolTests.test_16_sim_release) ... ok
+test_17_consent (__main__.PoolTests.test_17_consent) ... ok
+test_18_preparation_failure (__main__.PoolTests.test_18_preparation_failure) ... ok
+test_19_no_overwrite (__main__.PoolTests.test_19_no_overwrite) ... ok
+test_20_ignored_untracked (__main__.PoolTests.test_20_ignored_untracked) ... ok
+test_21_free_but_changed (__main__.PoolTests.test_21_free_but_changed) ... ok
+test_22_invalid_id (__main__.PoolTests.test_22_invalid_id) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 6.532s
+
+OK
