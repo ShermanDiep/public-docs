@@ -1,6 +1,6 @@
 # Phase 3 • Tiếp tục công việc qua nhiều phiên
 
-**Thực hành cá nhân · iOS · 14/12/2026**
+**Bài thực hành · iOS · 14/12/2026**
 [Xem lại tám mốc bàn giao](./PHASE-3-Lab.html) · [Cách chạy lab](./README.md)
 
 **Kết luận.** Khi người dùng gõ “tiếp tục SEARCH-01”, Main nên đọc checkpoint và đối chiếu Git trước, sau đó mới xin quyền ghi nếu cần. Việc khôi phục có thể dừng ở báo cáo chỉ đọc. Quyền dùng clone và quyền duyệt bước nghiệp vụ là hai quyết định độc lập.

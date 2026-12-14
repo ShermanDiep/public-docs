@@ -27,4 +27,4 @@
 - **Bằng chứng** — ca bao phủ lỗi gốc, ca mới, logic, UI, CI, kết luận reviewer và giới hạn.
 - **Quyết định** — việc cần người dùng duyệt và bước tiếp theo nhỏ nhất. Không yêu cầu người dùng tự viết prompt cho từng vai trò.
 
-Khi chuyển chat, đối chiếu lại mã công việc, lịch sử đã lưu, quyền ghi, cây nguồn và kết quả kiểm chứng. Việc mở chat mới không tự đặt lại ngân sách sửa. Chỉ dùng lệnh và dữ liệu trong môi trường được phép. Không chuyển báo cáo nội bộ sang nơi công khai.
+Khi chuyển chat, đối chiếu lại mã công việc, lịch sử đã lưu, quyền ghi, cây nguồn và kết quả kiểm chứng. Việc mở chat mới không tự đặt lại ngân sách sửa. Chỉ dùng lệnh và dữ liệu trong môi trường được phép. Không chuyển báo cáo đánh giá sang nơi công khai.

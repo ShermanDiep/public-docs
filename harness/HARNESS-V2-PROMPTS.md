@@ -1,10 +1,10 @@
 # Harness V2 · 17 prompt triển khai sau Phase 0
 
-Dùng trong môi trường công ty tại repo harness sau khi thực hiện [Phase 0](./PHASE-0.md). Bắt đầu ở bước 01. Mỗi khối là một tin nhắn riêng. Chỉ gửi bước tiếp khi đã xem kết quả bước trước. Nếu cần chỉnh, dùng mẫu cuối tài liệu. Trong chat mới, dùng mẫu khôi phục trước khi giao bước tiếp theo.
+Dùng tại repo harness sau khi hoàn thành [Phase 0](./PHASE-0.md). Bắt đầu ở bước 01. Mỗi khối là một tin nhắn riêng. Chỉ gửi bước tiếp khi đã xem kết quả bước trước. Nếu cần chỉnh, dùng mẫu cuối tài liệu. Trong chat mới, dùng mẫu khôi phục trước khi giao bước tiếp theo.
 
-Chỉ sử dụng hướng dẫn theo cách công ty cho phép. Không kết nối hai môi trường. Chỉ điền nội dung trong dấu ngoặc vuông tại công ty và giữ toàn bộ kết quả ở đó. Nếu agent cần sửa rule chưa duyệt ở bất kỳ bước nào, hãy yêu cầu trình riêng ID, lý do và ảnh hưởng trước khi sửa.
+Thay phần trong ngoặc vuông khi gửi từng prompt. Chỉ dùng nguồn được phép và giữ dữ liệu, kết quả trong phạm vi đã duyệt. Không điền dữ liệu dự án vào tài liệu này. Nếu agent cần sửa rule chưa duyệt ở bất kỳ bước nào, hãy yêu cầu trình riêng ID, lý do và ảnh hưởng trước khi sửa.
 
-Các bước này không cấp quyền commit hay push. Sau mỗi mốc đã kiểm tra, bạn có thể giao riêng cho agent tạo commit cục bộ chỉ gồm các file harness đã duyệt theo quy trình nội bộ. Kiểm tra danh sách file trước, loại trừ dữ liệu chạy, báo cáo nội bộ và repo app.
+Các bước này không cấp quyền commit hay push. Sau mỗi mốc đã kiểm tra, bạn có thể giao riêng cho agent tạo commit cục bộ chỉ gồm các file harness đã duyệt theo quy trình của dự án. Kiểm tra danh sách file trước, loại trừ dữ liệu chạy, báo cáo đánh giá và repo app.
 
 Các mốc M1–M8 bên dưới mô tả quá trình triển khai. Các bài thực hành Phase 2–8 trong [README](./README.md) là tài liệu tham khảo độc lập và có thứ tự khác.
 
@@ -24,12 +24,12 @@ Các mốc M1–M8 bên dưới mô tả quá trình triển khai. Các bài th�
 
 ## 01 · M1.1 — Xác nhận điểm bàn giao
 
-Mở Codex tại harness-repo nội bộ, chọn model được phép phát triển harness. Nếu có thể, dùng lại chat đã thực hiện Phase 0. Gửi nguyên khối này.
+Mở Codex tại repo harness, chọn model được phép phát triển harness. Nếu có thể, dùng lại chat đã thực hiện Phase 0. Gửi nguyên khối này.
 
 ~~~text
 Bạn phụ trách phát triển Harness V2 cho tôi. Bắt đầu M1.1. Chỉ đọc.
 
-Tìm báo cáo, quyết định và điểm bàn giao Phase 0 trong phiên và các nguồn nội bộ được phép. Nếu không tìm được, hỏi tôi vị trí lưu nội bộ. Không tự audit lại toàn bộ. Không yêu cầu đưa dữ liệu ra ngoài.
+Tìm báo cáo, quyết định và điểm bàn giao Phase 0 trong phiên và các nguồn được phép. Nếu không tìm được, hỏi tôi vị trí lưu báo cáo. Không tự audit lại toàn bộ. Không yêu cầu đưa dữ liệu ra ngoài.
 
 Đối chiếu 0.2A–0.3 với trạng thái Git hiện tại. Trả lời bằng tiếng Việt:
 1. Phiên bản V1 đã audit, HEAD hiện tại, chênh lệch ảnh hưởng đến kết luận nào.
@@ -42,7 +42,7 @@ Nếu còn thiếu quyết định ảnh hưởng đến bước tiếp theo, ch
 
 Quy ước cho toàn bộ phiên:
 - iOS trước. Dùng model đã chọn để phát triển harness. Mode A, mỗi lần chỉ làm chặng tôi giao rồi dừng.
-- Chỉ dùng nguồn và công cụ nội bộ được phép. Không đưa dữ liệu, log, mã, kết quả hoặc bản tóm tắt ra ngoài.
+- Chỉ dùng nguồn và công cụ được phép. Không đưa dữ liệu, log, mã, kết quả hoặc bản tóm tắt ra ngoài.
 - Giữ các ràng buộc bắt buộc. Không tự đổi rule V1, xóa dữ liệu, commit, push, tạo PR, gửi bình luận hay merge.
 - Sau mỗi chặng, báo phạm vi, bằng chứng, phần chưa kiểm tra, điều cần tôi quyết định và bước kế tiếp. Khi đã có quyền ghi, thêm danh sách file thay đổi, cách kiểm tra và cách quay lại.
 ~~~
@@ -77,7 +77,7 @@ Trước khi ghi, đối chiếu lại Git, thay đổi chưa commit, branch đ�
 Chỉ chuẩn bị môi trường phát triển harness đã duyệt. Chưa chỉnh file nội dung, chưa tạo clone app. Báo đường dẫn cần mở trong Codex, branch, HEAD, trạng thái V1 và cách trở lại V1. Dừng.
 ~~~
 
-**Bạn thực hiện** — Mở đúng thư mục V2 mà agent vừa xác minh. Trước khi chuyển chat, giữ lại phiếu đã duyệt ở bước 02 và kết quả bước 03 trong môi trường nội bộ. Nếu chuyển chat, dùng prompt khôi phục ở cuối và cung cấp hai mục đó ngay trong chat nội bộ khi chưa có checkpoint tự động.
+**Bạn thực hiện** — Mở đúng thư mục V2 mà agent vừa xác minh. Trước khi chuyển chat, giữ lại phiếu đã duyệt ở bước 02 và kết quả bước 03 tại vị trí được phép. Khi mở chat mới, dùng mẫu khôi phục cuối tài liệu. Nếu chưa có checkpoint tự động, cung cấp hai mục trên.
 
 ## 04 · M1.4 — Triển khai điểm vào tối thiểu
 
@@ -144,10 +144,10 @@ Thử một spec nhỏ nên giữ một PR, một spec có phần độc lập, 
 
 ## 08 · M3.2 — Pilot trên một spec iOS thực tế
 
-Chọn một feature nhỏ trong công ty. Chỉ cung cấp spec hoặc tham chiếu nội bộ trong phiên công ty. Nếu dùng PR lịch sử, giữ bản sửa cuối và bình luận review ngoài ngữ cảnh người lập kế hoạch.
+Chọn một tính năng nhỏ. Trong phiên hiện tại, cung cấp spec hoặc đường dẫn đến tài liệu mà agent được phép đọc. Nếu dùng PR lịch sử, giữ bản sửa cuối và bình luận review ngoài ngữ cảnh người lập kế hoạch.
 
 ~~~text
-Thực hiện M3.2. Dùng workflow V2 để phân tích spec iOS tôi cung cấp trong phiên này. Nếu chưa có spec, chỉ hỏi tôi tham chiếu nội bộ hoặc nội dung spec. Tạo mã task và lưu checkpoint nội bộ theo M2. Chỉ đọc repo app.
+Thực hiện M3.2. Dùng workflow V2 để phân tích spec iOS tôi cung cấp trong phiên này. Nếu chưa có spec, chỉ hỏi tôi đường dẫn hoặc nội dung spec. Tạo mã task và lưu checkpoint theo M2. Chỉ đọc repo app.
 
 Đầu ra đầu tiên cần ngắn để tôi duyệt:
 - Mục tiêu, phần ngoài phạm vi và câu hỏi thực sự cần tôi trả lời.
@@ -158,8 +158,7 @@ Thực hiện M3.2. Dùng workflow V2 để phân tích spec iOS tôi cung cấp
 
 Ghi số câu hỏi cần quyết định, số lần tôi phải nhắc lại điều có thể tự tra và phần chưa đo. Không suy diễn thời gian làm việc của tôi từ timestamp. Dừng tại kế hoạch. Chưa sửa code, cấp clone ghi hoặc mở PR.
 
-Spec hoặc tham chiếu nội bộ:
-[Điền tại công ty]
+[Nội dung spec hoặc đường dẫn được phép truy cập]
 ~~~
 
 **Mốc đánh giá đầu tiên** — Tự ghi phút chuẩn bị spec và prompt, số lần nhắc lại, số PR phải chia lại và tiêu chí agent bỏ sót. So với mốc Phase 0 trên việc tương đương. Nếu vẫn phải tự chia hầu hết các bước, chỉnh M3 trước khi thêm agent.
@@ -185,7 +184,7 @@ Kết nối pool với checkpoint M2. Dùng một nguồn trạng thái cấp ph
 
 Kiểm tra ít nhất sáu task xin năm chỗ, hai phiên xin cùng một task, nhiệm vụ tạm dừng, lệnh cũ trả chỗ sau khi cấp lại, clone có file mới, branch sai, commit chưa được bảo toàn và tiến trình ghi bị gián đoạn. Không tự reset, stash, clean hoặc xóa dữ liệu.
 
-Báo kết quả từng ca và những gì mới chỉ mô phỏng. Trình kế hoạch dùng thử trên đúng một clone iOS nội bộ, gồm đường dẫn, branch gốc, quyền và cách thu hồi. Chưa tạo hay thay đổi clone thật. Dừng.
+Báo kết quả từng ca và những gì mới chỉ mô phỏng. Trình kế hoạch dùng thử trên đúng một clone iOS, gồm đường dẫn, branch gốc, quyền và cách thu hồi. Chưa tạo hay thay đổi clone thật. Dừng.
 ~~~
 
 ## 11 · M5 — Phân công agent và lựa chọn model
@@ -195,7 +194,7 @@ Thực hiện M5 trên V2. Tiếp tục với model đã chọn để phát tri�
 
 Main giữ mục tiêu, trạng thái, quyết định và ngân sách. Chỉ một người viết tại một thời điểm trên mỗi clone. Tách người viết, tự kiểm tra, chạy test, đọc UI, reviewer độc lập và soạn nháp PR theo nhu cầu. Một tác vụ nhỏ không cần gọi tất cả vai trò. Reviewer đọc spec và diff trước khi đọc lời giải thích của người viết.
 
-Đề xuất một model tiêu chuẩn cho tác vụ thông thường và một model có khả năng suy luận cao hơn cho Main khi cần. Thử model nhẹ hơn sau với tác vụ hẹp, có đáp án kiểm chứng được. Không tự gọi model nằm ngoài danh sách đã duyệt. Chỉ dùng model đọc UI khi đã xác minh khả năng và quyền. Kiểm tra cách khai báo model thực tế trong môi trường nội bộ. Phân biệt model cấu hình với model thực sự đã chạy.
+Đề xuất một model tiêu chuẩn cho tác vụ thông thường và một model có khả năng suy luận cao hơn cho Main khi cần. Thử model nhẹ hơn sau với tác vụ hẹp, có đáp án kiểm chứng được. Không tự gọi model nằm ngoài danh sách đã duyệt. Chỉ dùng model đọc UI khi đã xác minh khả năng và quyền. Kiểm tra cách khai báo model trong cấu hình đang dùng. Phân biệt model cấu hình với model thực sự đã chạy.
 
 Chạy một ca mẫu và báo từng vai trò đã gọi, phần context được cấp, quyền ghi, model có bằng chứng, đầu ra và tình huống cần dừng. Nếu phải thay đổi rule chưa duyệt, dừng và trình phương án riêng. Không tự mở PR.
 ~~~
@@ -235,7 +234,7 @@ Trình một phiếu duyệt gồm mã task, tiêu chí, repo, clone và cách c
 
 Nếu thiếu quyền hoặc điều kiện môi trường thì chỉ rõ bước nào bị chặn. Liệt kê rule V1 còn hiệu lực. Kiểm tra phương án giúp V1 tiếp tục hoạt động bình thường.
 
-Kết thúc bằng prompt ngắn đã điền sẵn các tham số nội bộ để tôi xem trước khi cho triển khai. Chưa checkout, tạo branch app, sửa app, chạy build, commit hoặc mở PR.
+Kết thúc bằng prompt ngắn đã điền sẵn các tham số đã xác minh để tôi xem trước khi cho triển khai. Chưa checkout, tạo branch app, sửa app, chạy build, commit hoặc mở PR.
 ~~~
 
 **Bạn kiểm tra** — Đọc kỹ đích Git, phạm vi ghi và lệnh chạy. Nếu chưa muốn dùng app thật, yêu cầu thay bằng repo mẫu và giữ nguyên các bước sau.
@@ -261,7 +260,7 @@ Thực hiện M7.3 cho task vừa khôi phục. Chỉ khi bằng chứng đã đ
 
 Giao reviewer spec, tiêu chí, diff gồm file mới, giới hạn và phần cần kiểm tra. Tách phát hiện thực tế khỏi giả thuyết. Với mỗi nhận xét, ghi ID, vị trí, tác động, cách tái hiện và cách xác nhận đã xử lý. Nếu có lỗi, dừng để tôi quyết định lượt sửa. Không tự đóng lỗi hoặc chuyển sang mở PR.
 
-Khi reviewer không còn điểm chặn, trình kết luận và chờ tôi duyệt bước soạn nháp. Sau khi duyệt, dùng template sẵn có để viết bản nháp PR trong phiên nội bộ, gồm mục tiêu, phạm vi, phụ thuộc, test đã chạy, ca chưa chạy, rủi ro và cách kiểm tra tay. Không gọi skill nếu skill đó sẽ tự commit, push hoặc đăng PR.
+Khi reviewer không còn điểm chặn, trình kết luận và chờ tôi duyệt bước soạn nháp. Sau khi duyệt, dùng template sẵn có để viết bản nháp PR trong phiên hiện tại, gồm mục tiêu, phạm vi, phụ thuộc, test đã chạy, ca chưa chạy, rủi ro và cách kiểm tra tay. Không gọi skill nếu skill đó sẽ tự commit, push hoặc đăng PR.
 
 Tổng kết pilot so với Phase 0 bằng phút chia spec, số lần nhắc, phút review và sửa, lỗi lọt, phần chưa có dữ liệu. Tách thời gian người dùng làm việc khỏi thời gian chờ. Chưa kết luận hiệu quả chung từ một mẫu. Giữ review chéo của đồng nghiệp trước merge. Dừng.
 ~~~
@@ -269,13 +268,13 @@ Tổng kết pilot so với Phase 0 bằng phút chia spec, số lần nhắc, p
 ## 17 · M8 — Khảo sát học từ PR cũ, tùy chọn
 
 ~~~text
-Thực hiện một thử nghiệm M8 chỉ đọc trong môi trường nội bộ, tách khỏi workflow đang vận hành. Dùng phạm vi lịch sử tôi cho phép và kết quả 0.2C. Bắt đầu với một PR có mốc trước sửa, nhận xét, commit sau sửa và bằng chứng test liên quan. Giữ riêng một PR khác để đối chiếu nếu có.
+Thực hiện một thử nghiệm M8 ở chế độ chỉ đọc, tách khỏi workflow đang vận hành. Dùng phạm vi lịch sử tôi cho phép và kết quả 0.2C. Bắt đầu với một PR có mốc trước sửa, nhận xét, commit sau sửa và bằng chứng test liên quan. Giữ riêng một PR khác để đối chiếu nếu có.
 
 Phân biệt công cụ tạo commit, người phát hiện vấn đề và người viết bản sửa. Không suy ra tác giả AI hay hành vi tự review từ tên commit. Tách merge commit, thay đổi base, format và yêu cầu mới. Nếu không đủ dữ liệu thì ghi chưa rõ.
 
 Đề xuất tối đa một câu hỏi review hoặc một test, nêu nguồn, điều kiện áp dụng, ngoại lệ và phản ví dụ. Không cho reviewer thử nghiệm xem đáp án trước khi đánh giá. Báo lỗi bắt đúng, lỗi bỏ sót và báo sai nếu có đủ mẫu.
 
-Chỉ trả đề xuất trong phiên nội bộ. Không tự thêm rule, sửa skill, ghi memory, đăng nhận xét, gửi dữ liệu hoặc áp dụng cho các task khác. Dừng để tôi duyệt.
+Chỉ trả đề xuất trong phiên hiện tại. Không tự thêm rule, sửa skill, ghi memory, đăng nhận xét, gửi dữ liệu hoặc áp dụng cho các task khác. Dừng để tôi duyệt.
 ~~~
 
 ## Mẫu dùng tại mọi điểm dừng
@@ -286,7 +285,7 @@ Chỉ trả đề xuất trong phiên nội bộ. Không tự thêm rule, sửa 
 Tôi duyệt đúng các mục sau trong phương án vừa xem:
 [ID và quyết định cụ thể]
 
-Giữ nguyên các mục bắt buộc. Những mục chưa được duyệt vẫn chờ hoặc hoãn. Xác nhận lại phạm vi và phiên bản gốc. Chỉ ghi nhận quyết định trong phiên nội bộ. Chưa triển khai cho tới khi tôi giao bước cụ thể.
+Giữ nguyên các mục bắt buộc. Những mục chưa được duyệt vẫn chờ hoặc hoãn. Xác nhận lại phạm vi và phiên bản gốc. Chỉ ghi nhận quyết định trong phiên hiện tại. Chưa triển khai cho tới khi tôi giao bước cụ thể.
 ~~~
 
 ### Yêu cầu sửa kết quả hiện tại
@@ -301,15 +300,15 @@ Giữ nguyên quyết định đã chốt. Nêu phần khác so với lần trư
 ### Bàn giao
 
 ~~~text
-Dừng ở chặng hiện tại. Kiểm tra các bên đang ghi và tiến trình còn chạy. Khi đã an toàn, lưu checkpoint nội bộ, đối chiếu lại rồi bàn giao quyền của phiên này. Giữ clone và diff gắn với task. Không tự commit hoặc trả clone cho task khác. Cho tôi một câu ngắn để tiếp tục trong chat mới.
+Dừng ở chặng hiện tại. Kiểm tra các bên đang ghi và tiến trình còn chạy. Khi đã an toàn, lưu checkpoint, đối chiếu lại rồi bàn giao quyền của phiên này. Giữ clone và diff gắn với task. Không tự commit hoặc trả clone cho task khác. Cho tôi một câu ngắn để tiếp tục trong chat mới.
 ~~~
 
 ### Mở chat mới
 
 ~~~text
-Tiếp tục [mã task hoặc chặng]. Đọc hướng dẫn và checkpoint nội bộ trong repo V2. Nếu chưa có cơ chế checkpoint, chỉ hỏi vị trí báo cáo hoặc phiếu quyết định còn thiếu.
+Tiếp tục [mã task hoặc chặng]. Đọc hướng dẫn và checkpoint trong repo V2. Nếu chưa có cơ chế checkpoint, chỉ hỏi vị trí báo cáo hoặc phiếu quyết định còn thiếu.
 
 Đối chiếu phiên bản, chủ phiên, clone, branch, HEAD, diff và bằng chứng khi có. Nêu mục tiêu, phần đã xong, số lượt còn lại, phần chưa kiểm chứng và quyết định đang chờ. Nếu đã bàn giao hợp lệ, tôi cho phép nhận lại quyền của task này. Không chiếm task còn chủ, không chạy lại việc đã xong và không tự duyệt chặng.
 
-Dùng model đã chọn để phát triển harness, iOS trước, Mode A. Dữ liệu chỉ ở nội bộ. Chưa sửa code, commit, push hoặc đăng PR. Dừng để tôi xác nhận bước kế tiếp.
+Dùng model đã chọn để phát triển harness, iOS trước, Mode A. Chỉ dùng dữ liệu trong phạm vi đã duyệt. Chưa sửa code, commit, push hoặc đăng PR. Dừng để tôi xác nhận bước kế tiếp.
 ~~~

@@ -30,4 +30,4 @@ Nếu test báo lỗi vì môi trường hoặc thiếu kết quả thì cần s
 
 ## Trước khi áp dụng ở nơi làm việc
 
-Đối chiếu quy tắc, quyền và kỹ năng đang có tại chính môi trường được phép. Người duy trì quyết định từng thay đổi. Cần nguồn phê duyệt và danh tính đáng tin cậy, kiểm tra CI, quyền ghi thực tế, cơ chế lưu thay đổi trước khi trả clone, và quy trình đối chiếu thao tác từ xa bị gián đoạn. Không đưa nội dung nội bộ vào repo công khai. Lab này không cấp quyền gửi dữ liệu hay mở PR.
+Đối chiếu quy tắc, quyền và kỹ năng đang có tại chính môi trường được phép. Người duy trì quyết định từng thay đổi. Cần nguồn phê duyệt và danh tính đáng tin cậy, kiểm tra CI, quyền ghi thực tế, cơ chế lưu thay đổi trước khi trả clone, và quy trình đối chiếu thao tác từ xa bị gián đoạn. Không đưa dữ liệu dự án vào repo công khai. Lab này không cấp quyền gửi dữ liệu hay mở PR.

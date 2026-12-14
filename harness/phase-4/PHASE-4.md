@@ -1,6 +1,6 @@
 # Phase 4 · Cấp phát và tái sử dụng clone iOS
 
-**Thực hành cá nhân · 14/12/2026**
+**Bài thực hành · 14/12/2026**
 
 [Xem 10 mốc thử nghiệm](./PHASE-4-Lab.html) · [Hướng dẫn chạy lab](./README.md)
 

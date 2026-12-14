@@ -18,7 +18,7 @@ Mẫu thử nghiệm cho chế độ A. Dùng sau khi đã chốt tiêu chí ngh
 | Reviewer độc lập | Đọc spec, diff, phản ví dụ và kết quả. Kiểm tra cả thay đổi ngoài phạm vi | Phát hiện có mã, vị trí, ảnh hưởng và điều kiện để xác nhận đã xử lý |
 | Main | Đối chiếu bản và tập ca, giữ sổ nhận xét riêng, báo quyết định kế tiếp | Trạng thái có thể khôi phục từ chat mới, mục chờ duyệt và việc cần làm |
 
-Không cho người viết tự đóng nhận xét của reviewer. Khi bản sửa thay đổi, kiểm tra lại phiên bản của bằng chứng và các quyết định bị ảnh hưởng. Đổi chat không đồng nghĩa duyệt chặng. Không đưa nội dung thực tế, log, ảnh, file tài khoản hay kết quả nội bộ vào kho công khai.
+Không cho người viết tự đóng nhận xét của reviewer. Khi bản sửa thay đổi, kiểm tra lại phiên bản của bằng chứng và các quyết định bị ảnh hưởng. Đổi chat không đồng nghĩa duyệt chặng. Không đưa nội dung thực tế, log, ảnh, file tài khoản hay kết quả dự án vào kho công khai.
 
 ## Mẫu trả lời ngắn
 

@@ -65,7 +65,7 @@ Bàn giao từng tiêu chí kèm file, test, kết quả thực tế và phần 
 - Thiếu đường dẫn hoặc ví dụ → cập nhật chỉ dẫn ngắn ở nơi agent sẽ đọc.
 - Lỗi hành vi có thể tái hiện → regression test.
 - Quy tắc cấu trúc ổn định, kiểm tra được và hay vi phạm → đề xuất lint hoặc architecture test có thông báo hướng dẫn sửa.
-- Đánh đổi kỹ thuật hay sở thích cá nhân → giữ cho người review quyết định.
+- Đánh đổi kỹ thuật hay sở thích của từng người → giữ cho người review quyết định.
 
 Không biến mọi comment thành quy tắc toàn repo. Chọn tối đa một cải tiến đáng thử nhất, nêu chi phí, cách kiểm tra và rủi ro báo sai. Chỉ đề xuất, chưa sửa file.
 ~~~

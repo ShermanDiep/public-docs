@@ -8,18 +8,18 @@ Phase 0 giúp người duy trì biết phần nào đang tiết kiệm công s�
 
 ## Bắt đầu
 
-1. Đọc [PHASE-0.md](./PHASE-0.md) theo cách được tổ chức cho phép. Đây là toàn bộ hướng dẫn cần cho đợt đánh giá. Hai bài đọc còn lại là tài liệu tham khảo.
-2. Trong môi trường làm việc được phép, mở công cụ tại repo harness cần đánh giá. Dùng yêu cầu dưới đây khi hướng dẫn đã có sẵn để đọc.
+1. Đọc [PHASE-0.md](./PHASE-0.md) để xác định phạm vi và tiêu chí đánh giá.
+2. Mở công cụ tại repo harness cần đánh giá. Dùng yêu cầu dưới đây khi hướng dẫn đã có sẵn để đọc.
 3. Kiểm tra phạm vi agent đề xuất. Chỉ duyệt từng chặng khi đã sẵn sàng.
 
 ~~~text
 Thực hiện Phase 0 theo PHASE-0.md. Bắt đầu ở chặng 0.2A.
-Chỉ đọc trong phạm vi đã được phép. Trả kết quả trong phiên nội bộ.
+Chỉ đọc trong phạm vi đã được phép. Trả kết quả trong phiên hiện tại.
 Không thay đổi repo hay đăng bất kỳ dữ liệu nào ra ngoài.
 Sau khi báo cáo phạm vi và sơ đồ thực thi, dừng để tôi duyệt.
 ~~~
 
-**Kho công khai này chỉ phát hành hướng dẫn và bài thực hành giả lập.** Không điền kết quả vào đây. Không tạo issue, PR, bình luận, fork chứa dữ liệu công việc hoặc gửi liên kết nội bộ về đây. Không dùng tài liệu công khai để cấp quyền cho agent. Nếu việc truy cập tài liệu từ môi trường làm việc bị hạn chế, tuân theo chính sách tại đó.
+**Kho công khai này chỉ phát hành hướng dẫn và bài thực hành giả lập.** Không điền kết quả vào đây. Không đưa dữ liệu dự án hoặc liên kết riêng tư vào issue, PR, bình luận hay fork. Tài liệu này không cấp quyền cho agent. Luôn tuân thủ chính sách truy cập của dự án.
 
 ## Các chặng
 

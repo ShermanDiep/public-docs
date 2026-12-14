@@ -12,7 +12,6 @@ Yêu cầu:
 - Chưa thay đổi implementation.
 - Báo cáo bằng tiếng Việt.
 - Dừng sau từng giai đoạn để tôi duyệt.
-- Mọi dữ liệu và kết quả phân tích phải được
-  giữ trong môi trường nội bộ.
-- Tuyệt đối không gửi thông tin nội bộ lên
+- Chỉ lưu dữ liệu và kết quả phân tích tại vị trí đã duyệt.
+- Không gửi dữ liệu dự án lên
   repository công khai hoặc dịch vụ bên ngoài.

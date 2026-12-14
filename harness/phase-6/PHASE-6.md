@@ -1,6 +1,6 @@
 # Phase 6 · Kiểm chứng trước khi bàn giao code
 
-**SEARCH-05 · PR dự kiến P3 · Lab iOS cá nhân · 14/12/2026**
+**SEARCH-05 · PR dự kiến P3 · Lab iOS · 14/12/2026**
 
 [Xem tám tình huống](./PHASE-6-Lab.html) · [Hướng dẫn Main](./MAIN.md) · [Cách chạy](./README.md)
 
@@ -49,7 +49,7 @@ Tổng cộng **32/32 ca Python đạt**. Các ca này kiểm tra cách bộ quy
 - **Đã chạy thực tế** — Biên dịch Swift, chạy logic cho hai bản và XCUITest trên hai simulator tạm. Đọc kết quả UI bằng xcresulttool. Gói chỉ chứa báo cáo rút gọn và mã tái hiện. Hai simulator tạm đã được dọn sau khi chạy.
 - **Phiên bản** — Mã SHA-256 tính từ đường dẫn và nội dung cây app gồm mã, test và dự án Xcode, bỏ qua xcuserdata và .DS_Store. Thay file trong cây này làm các kết quả cũ mất hiệu lực. Việc thiếu một ca trong một báo cáo không làm mất kết quả còn hợp lệ của nhóm khác trên cùng bản.
 - **Mô phỏng** — Quyết định duyệt, ID người viết và reviewer, nhận xét R1 và việc xử lý R1 là dữ liệu dựng cho bài thử. Muốn phát hiện mục bị bỏ khỏi báo cáo, cần đưa danh sách ID theo dõi độc lập vào bộ kiểm tra. Lab chưa xác thực danh tính, chữ ký báo cáo, ý nghĩa của bằng chứng đóng lỗi hay nguồn gốc CI.
-- **Phạm vi** — Quy tắc cố định theo SEARCH-05/P3. Mã băm hỗ trợ đối chiếu bản nguồn, không chứng minh báo cáo đến từ nơi tin cậy. Dữ liệu runtime, cấu hình máy và phiên bản spec chưa được ràng buộc đầy đủ. Lab chưa kết nối checkpoint, pool, các agent hoặc repo công ty.
+- **Phạm vi** — Quy tắc cố định theo SEARCH-05/P3. Mã băm hỗ trợ đối chiếu bản nguồn, không chứng minh báo cáo đến từ nơi tin cậy. Dữ liệu runtime, cấu hình máy và phiên bản spec chưa được ràng buộc đầy đủ. Lab chưa kết nối checkpoint, pool, các agent hoặc repo ứng dụng.
 
 ## 5. Đề xuất thử nghiệm tiếp theo
 

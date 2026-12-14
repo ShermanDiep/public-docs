@@ -387,7 +387,7 @@ Nếu cần, tạo script đơn giản để chuẩn hóa cách gọi.
 
 Yêu cầu
 
-- Không hardcode đường dẫn máy cá nhân.
+- Dùng đường dẫn tương đối thay vì ghi cố định đường dẫn trên một máy.
 - Không thay đổi CI hiện tại.
 - Không tự thêm dependency nếu chưa cần thiết.
 - Trả về exit code chính xác.
@@ -719,7 +719,7 @@ Sau khi có kết quả audit, bạn sẽ có cơ sở chính xác hơn để bi
 
 ---
 
-## 9. Quan điểm cá nhân của mình về trường hợp của bạn
+## 9. Gợi ý áp dụng cho dự án mobile
 
 Nếu là người chịu trách nhiệm cải thiện năng suất phát triển trong team của bạn, mình sẽ phân bổ ưu tiên ban đầu như sau.
 

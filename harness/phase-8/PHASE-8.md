@@ -1,6 +1,6 @@
 # Phase 8 · Từ yêu cầu trong chat đến bản nháp PR
 
-**Lab iOS cá nhân · SEARCH-08 · Chế độ A · 14/12/2026**
+**Lab iOS · SEARCH-08 · Chế độ A · 14/12/2026**
 
 [Thử chuyển phiên](./PHASE-8-Lab.html) · [Đọc bản nháp PR](./PR-example.md) · [Hướng dẫn Main](./MAIN.md) · [Cách chạy](./README.md)
 
@@ -60,7 +60,7 @@ Agent tiếp quản dừng ở đúng điểm chờ. Sau đó, Main dùng quyế
 - **Có thực thi thật** trên clone Git cục bộ. Một agent viết code, một reviewer riêng đọc diff, một agent mới tiếp quản không có lịch sử chat. Main tổ chức bộ kiểm tra. Swift và XCUITest chạy với phản hồi giả lập trên iOS 26.4. Simulator tạm được dọn sau khi chạy.
 - **Phần mô phỏng** gồm quyết định của người dùng ở từng chặng. CLI đóng gói dùng bản phân tích do AI soạn, mã agent đã viết và bằng chứng được ghi lại. Có lệnh riêng để chạy lại và nhập kết quả mới. Demo không gọi dịch vụ AI hay mở cửa sổ Codex. Bài thử agent mới tương đương một phiên không có lịch sử ở cấp agent, chưa xác minh trực tiếp thao tác mở hai cửa sổ chat của người dùng.
 - **Giới hạn khôi phục** — Khi diff khác checkpoint, công cụ dừng và bảo toàn file. Chưa tự khôi phục giữa một lần ghi nhiều file hoặc sau mất điện. Khóa chỉ điều phối các lệnh tuân thủ CLI. Mã duyệt không xác thực con người. Cần giữ cùng thư mục chạy và cùng mã task.
-- **Chưa thực hiện** CI, gọi API thật, thử thiết bị vật lý, tạo PR cho feature hoặc chạm vào repo công ty. Không đưa dữ liệu làm việc vào bộ mẫu.
+- **Chưa thực hiện** CI, gọi API thật, thử thiết bị vật lý, tạo PR cho tính năng hoặc tích hợp với repo ứng dụng. Bộ mẫu chỉ dùng dữ liệu giả lập.
 
 ## 5. Điều nên đo trước khi áp dụng
 

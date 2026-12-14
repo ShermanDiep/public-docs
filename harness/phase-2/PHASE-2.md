@@ -1,6 +1,6 @@
 # Phase 2 • Chọn ngữ cảnh và quản lý tri thức cho Harness V2
 
-**Tài liệu cá nhân · iOS · 14/12/2026**
+**Bài thực hành · iOS · 14/12/2026**
 [Bài thực hành tương tác](./PHASE-2-Lab.html) · [Cách chạy](./README.md)
 
 **Kết quả chính.** Nhập duy nhất mã `SEARCH-01` vào chương trình mẫu trong một tiến trình mới. Chương trình tìm được yêu cầu C5, lệnh kiểm tra và quyết định đang chờ. Mã app không xuất hiện trong gói khôi phục. Một đoạn kiểm tra riêng đọc hai file Swift để so phiên bản. Người dùng vẫn phải duyệt trước khi chuyển bước.
@@ -46,7 +46,7 @@ Codex tìm các file chỉ dẫn theo đường từ gốc dự án tới thư m
 - Main xác định repo đích, clone, nhánh và module từ task. Ở Phase 2 chỉ mô phỏng cấu trúc thư mục. Không tự đổi nhánh hoặc cấp clone.
 - Khi giao việc thật, kiểm tra môi trường khởi chạy của subagent, những hướng dẫn và skill nó thực sự thấy. Nếu không xác định được, yêu cầu subagent đọc đúng file liên quan trong phạm vi được phép, trả về đường dẫn và quy tắc áp dụng trước khi ghi.
 - Lưu tham chiếu tới skill hiện có. Chỉ đọc hướng dẫn hoặc gọi skill khi phù hợp. Việc đọc file Markdown không xác nhận skill đã được đăng ký hoặc subagent đã chạy.
-- Chỉ dẫn ổn định ở Git. Trạng thái và báo cáo riêng của từng phiên nằm tại nơi lưu nội bộ được phép, tách khỏi phần công khai. Trong bài thực hành, mọi file đều là fixture giả lập để tái lập được.
+- Chỉ dẫn ổn định ở Git. Trạng thái và báo cáo riêng của từng phiên nằm tại vị trí được phép, tách khỏi phần công khai. Trong bài thực hành, mọi file đều là fixture giả lập để tái lập được.
 
 ## 2. Lecture 04 • Nạp dần theo vai trò
 

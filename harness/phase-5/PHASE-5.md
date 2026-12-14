@@ -1,6 +1,6 @@
 # Phase 5 · Từ spec trong chat đến kế hoạch PR
 
-**Lab iOS cá nhân · 14/12/2026 · Chế độ A**
+**Lab iOS · 14/12/2026 · Chế độ A**
 
 [Thử bỏ một phụ thuộc](./PHASE-5-Lab.html) · [Đọc kế hoạch sinh ra](./PLAN.md) · [Hướng dẫn Main](./MAIN.md) · [Cách chạy](./README.md)
 
@@ -54,8 +54,8 @@ Một PR duy nhất vẫn phù hợp cho thay đổi nhỏ. Với ví dụ này,
 
 - Đây là lab lập kế hoạch. AI thực hiện bước hiểu văn bản trong lần soạn mẫu. Chương trình Python nhận đầu vào có cấu trúc. Chưa đo khả năng tự phân tích spec bất kỳ trong một phiên Codex mới.
 - Quy tắc gom file có thể tạo PR quá rộng nếu nhiều thay đổi đi qua cùng một file. Cần review phạm vi thực tế và bổ sung kiểm tra giữa các feature khi tích hợp. Các mã P1, P2, P3 chỉ có nghĩa trong phiên bản kế hoạch đi kèm.
-- Swift chạy trên máy cá nhân với dữ liệu giả lập. Thư viện mô hình hóa trạng thái và hành động. Chưa nối View, API, Xcode target của app hay UI test. Năm kịch bản thao tác tay vẫn chờ kiểm tra. Bản ghi Swift chỉ áp dụng cho bộ mẫu được đóng gói.
-- Các cờ duyệt và merge chỉ dùng để mô phỏng. Chưa kết nối checkpoint Phase 3, pool Phase 4, agent thực hay GitHub. Không dùng file này làm bằng chứng cấp quyền. Không có dữ liệu hoặc thay đổi từ môi trường công ty.
+- Swift chạy với dữ liệu giả lập. Thư viện mô hình hóa trạng thái và hành động. Chưa nối View, API, Xcode target của app hay UI test. Năm kịch bản thao tác tay vẫn chờ kiểm tra. Bản ghi Swift chỉ áp dụng cho bộ mẫu được đóng gói.
+- Các cờ duyệt và merge chỉ dùng để mô phỏng. Chưa kết nối checkpoint Phase 3, pool Phase 4, agent thực hay GitHub. Không dùng file này làm bằng chứng cấp quyền.
 
 ## 5. Đề xuất Phase 6
 

@@ -1,6 +1,6 @@
 # Phase 7 · Điều phối agent và giới hạn số lượt sửa
 
-**SEARCH-05 · P3 · Lab iOS cá nhân · 14/12/2026**
+**SEARCH-05 · P3 · Lab iOS · 14/12/2026**
 
 [Xem bảy tình huống](./PHASE-7-Lab.html) · [Hướng dẫn Main](./MAIN.md) · [Cách chạy](./README.md)
 
@@ -19,7 +19,7 @@
 - **Bản đề xuất.** Bỏ cờ phụ và lấy điều kiện hiển thị từ model. Giữ nguyên nút mô phỏng lỗi đến muộn, định danh trợ năng và bộ đếm. Mã agent chỉ đổi trong Sources/SearchApp.swift.
 - **Kiểm tra độc lập.** U13 gửi A rồi B, trả lỗi A trước khi B hoàn thành. Kiểm tra vẫn đang tải và không có Retry, sau đó lỗi thật của B phải bật Retry. U14 gửi B rồi A, xóa, sau đó cho lỗi cũ về. Màn hình phải vẫn ở trạng thái ban đầu.
 
-Đã chạy Swift và XCUITest cho cả hai bản mới trên máy cá nhân. Mỗi bản dùng một iPhone 16 Simulator tạm với runtime iOS 26.4. Hai simulator đã được dọn sau khi thử. Nguồn phản hồi do app mẫu điều khiển. Không dùng API thật. Các báo cáo JSON thu gọn được đối chiếu theo mã nguồn và bộ test đã biên dịch.
+Đã chạy Swift và XCUITest cho cả hai bản mới. Mỗi bản dùng một iPhone 16 Simulator tạm với runtime iOS 26.4. Hai simulator đã được dọn sau khi thử. Nguồn phản hồi do app mẫu điều khiển. Không dùng API thật. Các báo cáo JSON thu gọn được đối chiếu theo mã nguồn và bộ test đã biên dịch.
 
 ## 2. Việc do agent làm và việc do công cụ làm
 
@@ -32,7 +32,7 @@
 
 Reviewer lưu ý nguồn mô phỏng có thể gửi hai phản hồi cho cùng một ID. Đây là giới hạn sẵn có ngoài bản sửa. Một đề xuất kiểm tra tiếp là mở rộng U13 đến bước người dùng bấm Retry, xác nhận chỉ gửi một lần và cuối cùng hiện đúng B.
 
-**Phân công model.** Trong thử nghiệm cá nhân, agent sửa và reviewer là hai phiên Sol medium riêng. Công cụ chạy test theo lệnh xác định. Chưa có phép so sánh hiệu quả với model khác. Khi đánh giá lựa chọn model, giữ nguyên đề bài, tập ca độc lập và giới hạn lượt. Ghi thời gian người dùng phải can thiệp, số lỗi bỏ sót, số lượt làm lại và chi phí nếu đo được. Không tự nâng model khi nguyên nhân là thiếu công cụ hoặc bằng chứng.
+**Phân công model.** Trong bài thử, agent sửa và reviewer chạy ở hai phiên riêng biệt với cùng cấu hình model. Công cụ chạy test theo lệnh xác định. Chưa có phép so sánh hiệu quả với model khác. Khi đánh giá lựa chọn model, giữ nguyên đề bài, tập ca độc lập và giới hạn lượt. Ghi thời gian người dùng phải can thiệp, số lỗi bỏ sót, số lượt làm lại và chi phí nếu đo được. Không tự nâng model khi nguyên nhân là thiếu công cụ hoặc bằng chứng.
 
 ## 3. Các điểm dừng trong chế độ A
 
@@ -51,7 +51,7 @@ Reviewer lưu ý nguồn mô phỏng có thể gửi hai phản hồi cho cùng 
 - Agent sửa và reviewer đã làm việc thực tế trong các phiên tách biệt. Reviewer đọc mã song song với kiểm thử. CLI đóng gói phát lại kết quả và mô phỏng duyệt từng chặng. CLI chưa gọi dịch vụ AI hoặc xác thực danh tính. Bản đối chứng không phải lần sửa thất bại của agent.
 - Cơ chế giữ nguyên test áp dụng cho cây mã mẫu được đối chiếu. Chưa có cơ chế cưỡng chế quyền ghi của IDE hay agent bên ngoài. Các file hướng dẫn và kiểm tra phải được quản lý độc lập khi triển khai thật.
 - Nhánh lặp lại tối đa hai lượt sử dụng dữ liệu đã ghi để tái lập. Có thể chạy lại trên Xcode rồi dùng assess.py để kiểm tra độc lập. Mã duyệt chỉ giúp tránh thao tác nhầm chặng trong lab.
-- Không truy cập hay thay đổi môi trường công ty. Chưa kết nối clone pool, checkpoint, CI hoặc hệ thống PR. Chưa có số liệu chứng minh thời gian review giảm bao nhiêu.
+- Chưa kết nối clone pool, checkpoint, CI hoặc hệ thống PR. Chưa có số liệu chứng minh thời gian review giảm bao nhiêu.
 
 ## 5. Bước thử tiếp theo
 
