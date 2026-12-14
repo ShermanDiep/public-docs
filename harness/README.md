@@ -4,6 +4,8 @@
 
 Phase 0 giúp người duy trì biết phần nào đang tiết kiệm công sức, phần nào gây lỗi lặp lại và phần nào chưa có đủ bằng chứng để thay đổi. Kết quả là bản đánh giá hiện trạng và danh sách quyết định cần duyệt cho phiên bản tiếp theo.
 
+**Đã xong Phase 0?** Mở [17 prompt triển khai Harness V2](./HARNESS-V2-PROMPTS.md). Bắt đầu ở bước 01 để đối chiếu các quyết định đã duyệt. Đến bước 08, bạn có thể thử chia một spec iOS thành kế hoạch PR trước khi sửa app.
+
 ## Bắt đầu
 
 1. Đọc [PHASE-0.md](./PHASE-0.md) theo cách được tổ chức cho phép. Đây là toàn bộ hướng dẫn cần cho đợt đánh giá. Hai bài đọc còn lại là tài liệu tham khảo.
