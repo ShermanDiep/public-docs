@@ -1,0 +1,39 @@
+test_01_before (__main__.Loop.test_01_before) ... ok
+test_02_permit_required (__main__.Loop.test_02_permit_required) ... ok
+test_03_scope (__main__.Loop.test_03_scope) ... ok
+test_04_noop (__main__.Loop.test_04_noop) ... ok
+test_05_original_unchanged (__main__.Loop.test_05_original_unchanged) ... ok
+test_06_extra_file (__main__.Loop.test_06_extra_file) ... ok
+test_07_delete (__main__.Loop.test_07_delete) ... ok
+test_08_symlink (__main__.Loop.test_08_symlink) ... ok
+test_09_wrong_folder (__main__.Loop.test_09_wrong_folder) ... ok
+test_10_added_tests (__main__.Loop.test_10_added_tests) ... ok
+test_11_new_cases (__main__.Loop.test_11_new_cases) ... ok
+test_12_success (__main__.Loop.test_12_success) ... ok
+test_13_partial_then_repair (__main__.Loop.test_13_partial_then_repair) ... ok
+test_14_repeat_patch (__main__.Loop.test_14_repeat_patch) ... ok
+test_15_no_progress (__main__.Loop.test_15_no_progress) ... ok
+test_16_budget (__main__.Loop.test_16_budget) ... ok
+test_17_ticket_reuse (__main__.Loop.test_17_ticket_reuse) ... ok
+test_18_separate_sessions (__main__.Loop.test_18_separate_sessions) ... ok
+test_19_no_review_before_green (__main__.Loop.test_19_no_review_before_green) ... ok
+test_20_no_extra_edit (__main__.Loop.test_20_no_extra_edit) ... ok
+test_21_review (__main__.Loop.test_21_review) ... ok
+test_22_self_review (__main__.Loop.test_22_self_review) ... ok
+test_23_wrong_review (__main__.Loop.test_23_wrong_review) ... ok
+test_24_missing_evidence (__main__.Loop.test_24_missing_evidence) ... ok
+test_25_skip (__main__.Loop.test_25_skip) ... ok
+test_26_stale_evidence (__main__.Loop.test_26_stale_evidence) ... ok
+test_27_log_replay (__main__.Loop.test_27_log_replay) ... ok
+test_28_history_tamper (__main__.Loop.test_28_history_tamper) ... ok
+test_29_duplicate_json (__main__.Loop.test_29_duplicate_json) ... ok
+test_30_parallel_access (__main__.Loop.test_30_parallel_access) ... ok
+test_31_cannot_write_corrupt_state (__main__.Loop.test_31_cannot_write_corrupt_state) ... ok
+test_32_initial_failure_unchanged (__main__.Loop.test_32_initial_failure_unchanged) ... ok
+test_33_missing_reviewer_id (__main__.Loop.test_33_missing_reviewer_id) ... ok
+test_34_independent_suite (__main__.Loop.test_34_independent_suite) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.395s
+
+OK

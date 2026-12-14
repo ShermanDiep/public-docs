@@ -1,0 +1,5 @@
+/runtime/
+__pycache__/
+xcuserdata/
+.DS_Store
+*.xcresult/
