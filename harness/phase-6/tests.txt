@@ -1,0 +1,37 @@
+test_01_green_is_not_approval (__main__.Gate.test_01_green_is_not_approval) ... ok
+test_02_missing_c11 (__main__.Gate.test_02_missing_c11) ... ok
+test_03_skip_is_not_pass (__main__.Gate.test_03_skip_is_not_pass) ... ok
+test_04_empty (__main__.Gate.test_04_empty) ... ok
+test_05_fake_ui (__main__.Gate.test_05_fake_ui) ... ok
+test_06_wrong_target (__main__.Gate.test_06_wrong_target) ... ok
+test_07_old_result (__main__.Gate.test_07_old_result) ... ok
+test_08_test_change (__main__.Gate.test_08_test_change) ... ok
+test_09_extra_source (__main__.Gate.test_09_extra_source) ... ok
+test_10_wrong_case_set (__main__.Gate.test_10_wrong_case_set) ... ok
+test_11_wrong_type (__main__.Gate.test_11_wrong_type) ... ok
+test_12_missing_report_field (__main__.Gate.test_12_missing_report_field) ... ok
+test_13_duplicate_json (__main__.Gate.test_13_duplicate_json) ... ok
+test_14_repeated_logic_result (__main__.Gate.test_14_repeated_logic_result) ... ok
+test_15_skip_ui (__main__.Gate.test_15_skip_ui) ... ok
+test_16_empty_ui (__main__.Gate.test_16_empty_ui) ... ok
+test_17_duplicate_ui (__main__.Gate.test_17_duplicate_ui) ... ok
+test_18_changed_evidence (__main__.Gate.test_18_changed_evidence) ... ok
+test_19_review_cannot_approve (__main__.Gate.test_19_review_cannot_approve) ... ok
+test_20_stale_approval (__main__.Gate.test_20_stale_approval) ... ok
+test_21_requires_review (__main__.Gate.test_21_requires_review) ... ok
+test_22_wrong_reviewer (__main__.Gate.test_22_wrong_reviewer) ... ok
+test_23_stale_review (__main__.Gate.test_23_stale_review) ... ok
+test_24_open (__main__.Gate.test_24_open) ... ok
+test_25_dropped_review (__main__.Gate.test_25_dropped_review) ... ok
+test_26_no_evidence (__main__.Gate.test_26_no_evidence) ... ok
+test_27_duplicate_finding (__main__.Gate.test_27_duplicate_finding) ... ok
+test_28_review_verdict (__main__.Gate.test_28_review_verdict) ... ok
+test_29_human_gate (__main__.Gate.test_29_human_gate) ... ok
+test_30_control (__main__.Gate.test_30_control) ... ok
+test_31_walkthrough (__main__.Gate.test_31_walkthrough) ... ok
+test_32_unknown_claim (__main__.Gate.test_32_unknown_claim) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.055s
+
+OK

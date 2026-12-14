@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 06 · Kiểm chứng trước review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#173638;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:24px 20px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,38px);line-height:1.18;letter-spacing:-.035em;margin:9px 0}
+h2{font-size:23px;letter-spacing:-.02em;margin:4px 0}header{background:#10383b;color:white;padding:25px 28px;border-radius:18px}
+header p{color:#d8e8e1}header small{color:#9edbc6}small{font-size:12px;color:#476767;font-weight:700;letter-spacing:.075em;text-transform:uppercase}
+.layout{display:grid;grid-template-columns:235px 1fr;gap:16px;margin:18px 0}
+button{appearance:none;background:white;color:inherit;text-align:left;border:1px solid #d0dbd7;font:inherit;font-size:15px;padding:12px;border-radius:10px;cursor:pointer}
+button:hover{border-color:#157864}button:focus-visible{outline:3px solid #de923e}button[aria-pressed=true]{background:#14594f;color:white;border-color:#14594f}
+nav{display:grid;align-content:start;gap:6px}article,section{background:white;border:1px solid #dbe4df;border-radius:16px;padding:19px}
+#summary{margin-bottom:16px}#status{font-weight:700}.boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.boxes div{padding:12px 16px;background:#ecf3f0;border-radius:12px;display:flex;flex-direction:column}.boxes strong{font-size:25px;font-variant-numeric:tabular-nums}
+#next{margin-top:8px}#issues{font-size:14px;overflow-wrap:anywhere}#decision{padding:13px 15px;border-radius:10px;background:#e5f1ec}#decision.stop{background:#fdf0e5;color:#763c16}
+.meta{margin-top:14px;font-size:13px;color:#56716d}table{border-collapse:collapse;width:100%;text-align:left;font-size:15px}
+th,td{padding:9px;border-bottom:1px solid #dde5e1}td:last-child,th:last-child{text-align:right}.fail{color:#9c361e;font-weight:700}
+footer{margin:12px 0;font-size:14px;color:#4b6662}section p{margin:12px 0 0;font-size:15px}
+@media(max-width:710px){main{padding:14px 10px}.layout{grid-template-columns:1fr;gap:10px}nav{grid-template-columns:1fr 1fr}button{padding:9px;font-size:13px}article,header,section{padding:15px}th,td{font-size:13px;padding:7px 4px}.boxes div{padding:10px}}
+</style>
+<main>
+<header><small>Harness V2 · Lab 06 / SEARCH-05 · P3</small>
+<h1>10 ca logic đều đạt. Vì sao phải dừng?</h1><p>Thử từng tình huống để xem bằng chứng nào còn dùng được và bước nào cần làm tiếp.</p></header>
+<div class="layout">
+<nav id="nav" aria-label="Tình huống"></nav>
+<article aria-live="polite">
+<small id="source"></small><h2 id="title"></h2><p id="summary"></p>
+<div class="boxes"><div><small>Logic được xác nhận</small><strong id="logic"></strong></div><div><small>UI được xác nhận</small><strong id="ui"></strong></div></div>
+<div id="decision"><div id="status"></div><code id="issues"></code><p id="next"></p></div>
+<div class="meta" id="stamp"></div>
+</article></div>
+<section>
+<small>Kết quả thực nghiệm · Swift và XCUITest</small>
+<h2>Hai bản cùng dùng một mô hình tìm kiếm</h2>
+<table><thead><tr><th>Ca kiểm tra</th><th>Bản chuẩn</th><th>Bản có lỗi View</th></tr></thead><tbody id="table"></tbody></table>
+<p>U11 gửi A rồi B. Sau khi B thành công, lỗi A về muộn. Trên bản có lỗi, UI vẫn hiển thị “Found B” nhưng lại cho phép thử lại. Bộ test logic chỉ kiểm tra mô hình nên cả hai bản cùng đạt C11.</p>
+</section>
+<footer>Các tình huống 1–4 là các phép thử độc lập. Mốc 5–8 mô phỏng luồng duyệt. Trang đọc dữ liệu đóng gói, không chạy simulator, gửi dữ liệu hoặc thay đổi quyền. CI chưa chạy.</footer>
+</main>
+<script>
+const {steps,good,broken}={"steps": [{"title": "Chỉ chạy logic", "summary": "Cả 10 ca logic đạt. Bản này có lỗi tại View. Người viết chưa chạy giao diện.", "action": "Chạy ba ca UI trên cùng bản. Giữ lại kết quả logic.", "revision": "df11450831", "result": {"task": "SEARCH-05/P3", "mode": "A", "proof": "fe2178e905fbf36ba6622230659cf7fd99dc495ab754aad75b091161f897ae60", "stage": "repair_evidence", "issues": ["ui/missing_report"], "checks": {"logic": {"accepted": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C10", "C11", "C12"], "issues": []}, "ui": {"accepted": [], "issues": ["missing_report"]}}, "next_action": "Kiểm tra lại báo cáo ui trên đúng bản và đủ tập ca. Giữ các nhóm còn hợp lệ.", "ci": "not_run", "pr_created": false, "merge_allowed": false, "write_allowed": false}}, {"title": "UI bắt được lỗi", "summary": "B đã thành công. Lỗi A về muộn làm hiện nút Retry dù trạng thái vẫn là Found B.", "action": "Kiểm tra nhánh hiển thị Retry trong SearchApp.swift. Bỏ cờ lỗi tách rời trạng thái hiện hành.", "revision": "df11450831", "result": {"task": "SEARCH-05/P3", "mode": "A", "proof": "d53d2a244374270b3fefa6c42971eafc22effd33736b923ed2a880a3f2b87506", "stage": "repair_evidence", "issues": ["ui/failed:U11"], "checks": {"logic": {"accepted": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C10", "C11", "C12"], "issues": []}, "ui": {"accepted": ["U10", "U12"], "issues": ["failed:U11"]}}, "next_action": "Tái hiện ca lỗi trên đúng bản. Sau khi sửa mã, kiểm tra lại các báo cáo theo phiên bản mới.", "ci": "not_run", "pr_created": false, "merge_allowed": false, "write_allowed": false}}, {"title": "Dùng nhầm báo cáo cũ", "summary": "Bản lỗi nhận báo cáo UI xanh của bản chuẩn. Mã nguồn không khớp.", "action": "Bỏ báo cáo UI sai phiên bản và chạy UI trên bản cần review.", "revision": "df11450831", "result": {"task": "SEARCH-05/P3", "mode": "A", "proof": "5e514356ebbf3a5ac0ed9ea9a62fe67bda101a904e9f95ca0b8974cc2e74f6c3", "stage": "repair_evidence", "issues": ["ui/stale"], "checks": {"logic": {"accepted": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C10", "C11", "C12"], "issues": []}, "ui": {"accepted": [], "issues": ["stale"]}}, "next_action": "Kiểm tra lại báo cáo ui trên đúng bản và đủ tập ca. Giữ các nhóm còn hợp lệ.", "ci": "not_run", "pr_created": false, "merge_allowed": false, "write_allowed": false}}, {"title": "Thiếu C11", "summary": "Cả ba ca UI đạt. Báo cáo logic thiếu ca lỗi cũ về sau kết quả mới.", "action": "Chạy lại nhóm logic đầy đủ. Không dùng U11 thay cho C11.", "revision": "cb034c4f29", "result": {"task": "SEARCH-05/P3", "mode": "A", "proof": "75561bc9214497e2211539db4e3eedcdf679971ca7b42666b2a961b54e23b453", "stage": "repair_evidence", "issues": ["logic/missing:C11"], "checks": {"logic": {"accepted": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C10", "C12"], "issues": ["missing:C11"]}, "ui": {"accepted": ["U10", "U11", "U12"], "issues": []}}, "next_action": "Kiểm tra lại báo cáo logic trên đúng bản và đủ tập ca. Giữ các nhóm còn hợp lệ.", "ci": "not_run", "pr_created": false, "merge_allowed": false, "write_allowed": false}}, {"title": "Đủ test, chờ duyệt", "summary": "Bản chuẩn đạt cả 10 ca logic và 3 ca UI trên cùng mã nguồn.", "action": "Trình kết quả cho người dùng. Chưa tự duyệt hoặc mở PR.", "revision": "cb034c4f29", "result": {"task": "SEARCH-05/P3", "mode": "A", "proof": "6b5a877b772eccc2be9d438e90f4619151f2a694f377d25f31089597490c6c27", "stage": "await_verification_approval", "issues": [], "checks": {"logic": {"accepted": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C10", "C11", "C12"], "issues": []}, "ui": {"accepted": ["U10", "U11", "U12"], "issues": []}}, "next_action": "Trình người dùng duyệt kết quả kiểm chứng hiện tại.", "ci": "not_run", "pr_created": false, "merge_allowed": false, "write_allowed": false}}, {"title": "Chờ review độc lập", "summary": "Mô phỏng người dùng đã duyệt bằng chứng cho đúng phiên bản.", "action": "Giao diff và ca biên cho reviewer khác người viết.", "revision": "cb034c4f29", "result": {"task": "SEARCH-05/P3", "mode": "A", "proof": "6b5a877b772eccc2be9d438e90f4619151f2a694f377d25f31089597490c6c27", "stage": "await_independent_review", "issues": [], "checks": {"logic": {"accepted": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C10", "C11", "C12"], "issues": []}, "ui": {"accepted": ["U10", "U11", "U12"], "issues": []}}, "next_action": "Chờ reviewer độc lập kiểm tra bản đã duyệt.", "ci": "not_run", "pr_created": false, "merge_allowed": false, "write_allowed": false}}, {"title": "Bỏ sót R1", "summary": "Sổ theo dõi có R1 nhưng báo cáo review ghi không còn vấn đề và bỏ mất R1.", "action": "Yêu cầu reviewer đối chiếu R1. Chỉ đóng khi có bằng chứng xử lý.", "revision": "cb034c4f29", "result": {"task": "SEARCH-05/P3", "mode": "A", "proof": "6b5a877b772eccc2be9d438e90f4619151f2a694f377d25f31089597490c6c27", "stage": "resolve_review", "issues": ["omitted:R1"], "checks": {"logic": {"accepted": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C10", "C11", "C12"], "issues": []}, "ui": {"accepted": ["U10", "U11", "U12"], "issues": []}}, "next_action": "Đối chiếu các mục review còn vướng và yêu cầu bằng chứng trước khi đóng.", "ci": "not_run", "pr_created": false, "merge_allowed": false, "write_allowed": false}}, {"title": "Chờ người quyết định", "summary": "Mô phỏng review độc lập đã xác nhận lại R1. CI chưa chạy.", "action": "Người dùng cân nhắc bước kế tiếp. Chưa tạo PR, chưa được merge.", "revision": "cb034c4f29", "result": {"task": "SEARCH-05/P3", "mode": "A", "proof": "6b5a877b772eccc2be9d438e90f4619151f2a694f377d25f31089597490c6c27", "stage": "await_human_decision", "issues": [], "checks": {"logic": {"accepted": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C10", "C11", "C12"], "issues": []}, "ui": {"accepted": ["U10", "U11", "U12"], "issues": []}}, "next_action": "Chờ quyết định tiếp theo của người dùng. CI chưa chạy.", "ci": "not_run", "pr_created": false, "merge_allowed": false, "write_allowed": false}}], "good": {"logic": {"cases": {"C1": "pass", "C10": "pass", "C11": "pass", "C12": "pass", "C2": "pass", "C3": "pass", "C4": "pass", "C5": "pass", "C6": "pass", "C7": "pass"}, "kind": "logic", "snapshot": "cb034c4f29bae5ea4519371ef1e9d98f794b4c4e783141d9544e0353c3c28b08", "target": "SearchLab/P1+P3", "tool": "swiftc"}, "ui": {"cases": {"U10": "pass", "U11": "pass", "U12": "pass"}, "kind": "ui", "snapshot": "cb034c4f29bae5ea4519371ef1e9d98f794b4c4e783141d9544e0353c3c28b08", "target": "SearchLab/P1+P3", "tool": "xcodebuild+xcresulttool"}}, "broken": {"logic": {"cases": {"C1": "pass", "C10": "pass", "C11": "pass", "C12": "pass", "C2": "pass", "C3": "pass", "C4": "pass", "C5": "pass", "C6": "pass", "C7": "pass"}, "kind": "logic", "snapshot": "df1145083187c6a2394e5a5669675d508a2ed05f31ba31464cb7a22ee9383ce8", "target": "SearchLab/P1+P3", "tool": "swiftc"}, "ui": {"cases": {"U10": "pass", "U11": "fail", "U12": "pass"}, "kind": "ui", "snapshot": "df1145083187c6a2394e5a5669675d508a2ed05f31ba31464cb7a22ee9383ce8", "target": "SearchLab/P1+P3", "tool": "xcodebuild+xcresulttool"}}};
+const $=id=>document.getElementById(id);
+const stages={repair_evidence:'Dừng để kiểm tra',await_verification_approval:'Chờ duyệt bằng chứng',await_independent_review:'Chờ reviewer độc lập',resolve_review:'Dừng để đối chiếu review',await_human_decision:'Chờ người dùng quyết định'};
+function add(p,k,t){const x=document.createElement(k);x.textContent=t;p.appendChild(x);return x}
+const nav=steps.map((s,i)=>{const b=add($('nav'),'button',(i+1)+' · '+s.title);b.onclick=()=>render(i);return b});
+function render(i){
+ const s=steps[i],r=s.result;
+ nav.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ $('source').textContent=['Cố ý thiếu báo cáo','Thử nghiệm trên simulator','Ghép nhầm phiên bản','Cố ý bỏ ca kiểm tra','Bằng chứng bản chuẩn','Mô phỏng duyệt','Mô phỏng review','Mô phỏng quyết định'][i];
+ $('title').textContent=s.title;$('summary').textContent=s.summary;
+ $('logic').textContent=r.checks.logic.accepted.length+' / 10';$('ui').textContent=r.checks.ui.accepted.length+' / 3';
+ $('decision').className=r.issues.length?'stop':'';$('issues').textContent=r.issues.join(' · ');
+ $('status').textContent=stages[r.stage];$('next').textContent=s.action;$('stamp').textContent='Bản '+s.revision+' · Bằng chứng '+r.proof.slice(0,10)+' · Chế độ A';
+}
+for(const [id,title] of [['logic','C1–C7, C10–C12 · Logic'],['U10','U10 · Thử lại thành công'],['U11','U11 · Bỏ qua lỗi cũ'],['U12','U12 · Thử tiếp rồi xóa']]){
+ const row=add($('table'),'tr','');add(row,'td',title);
+ for(const run of [good,broken]){
+  const value=id==='logic'?Object.values(run.logic.cases).filter(x=>x==='pass').length+'/10':run.ui.cases[id]==='pass'?'Đạt':'Lỗi';
+  const cell=add(row,'td',value);if(value==='Lỗi')cell.className='fail';
+ }
+}
+render(1);
+</script></html>

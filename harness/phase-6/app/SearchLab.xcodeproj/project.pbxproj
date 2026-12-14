@@ -1,0 +1,34 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  000000000000000000000001 = { isa = "PBXProject"; attributes = { LastUpgradeCheck = "1600"; TargetAttributes = { 000000000000000000000014 = { TestTargetID = "00000000000000000000000A"; }; }; }; buildConfigurationList = "000000000000000000000004"; compatibilityVersion = "Xcode 14.0"; developmentRegion = "en"; knownRegions = ("en", "Base", ); mainGroup = "000000000000000000000002"; productRefGroup = "000000000000000000000003"; projectDirPath = ""; projectRoot = ""; targets = ("00000000000000000000000A", "000000000000000000000014", ); };
+  000000000000000000000002 = { isa = "PBXGroup"; children = ("000000000000000000000028", "000000000000000000000029", "00000000000000000000002A", "00000000000000000000002B", "000000000000000000000003", ); sourceTree = "<group>"; };
+  000000000000000000000003 = { isa = "PBXGroup"; name = "Products"; children = ("00000000000000000000000C", "000000000000000000000016", ); sourceTree = "<group>"; };
+  000000000000000000000004 = { isa = "XCConfigurationList"; buildConfigurations = ("000000000000000000000005", ); defaultConfigurationName = "Debug"; defaultConfigurationIsVisible = "0"; };
+  000000000000000000000005 = { isa = "XCBuildConfiguration"; name = "Debug"; buildSettings = { SDKROOT = "iphoneos"; IPHONEOS_DEPLOYMENT_TARGET = "17.0"; CLANG_ENABLE_MODULES = "YES"; ONLY_ACTIVE_ARCH = "YES"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ENABLE_TESTABILITY = "YES"; }; };
+  00000000000000000000000A = { isa = "PBXNativeTarget"; name = "SearchLab"; productName = "SearchLab"; productType = "com.apple.product-type.application"; productReference = "00000000000000000000000C"; buildConfigurationList = "00000000000000000000000D"; buildPhases = ("00000000000000000000000B", ); buildRules = (); dependencies = (); };
+  00000000000000000000000B = { isa = "PBXSourcesBuildPhase"; buildActionMask = "2147483647"; files = ("000000000000000000000032", "000000000000000000000033", "000000000000000000000034", ); runOnlyForDeploymentPostprocessing = "0"; };
+  00000000000000000000000C = { isa = "PBXFileReference"; path = "SearchLab.app"; explicitFileType = "wrapper.application"; sourceTree = "BUILT_PRODUCTS_DIR"; };
+  00000000000000000000000D = { isa = "XCConfigurationList"; buildConfigurations = ("00000000000000000000000E", ); defaultConfigurationName = "Debug"; defaultConfigurationIsVisible = "0"; };
+  00000000000000000000000E = { isa = "XCBuildConfiguration"; name = "Debug"; buildSettings = { PRODUCT_NAME = "SearchLab"; PRODUCT_BUNDLE_IDENTIFIER = "org.example.lab6.SearchLab"; GENERATE_INFOPLIST_FILE = "YES"; TARGETED_DEVICE_FAMILY = "1"; SUPPORTED_PLATFORMS = "iphonesimulator"; SWIFT_VERSION = "5.0"; INFOPLIST_KEY_UILaunchScreen_Generation = "YES"; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = "YES"; }; };
+  000000000000000000000014 = { isa = "PBXNativeTarget"; name = "SearchUITests"; productName = "SearchUITests"; productType = "com.apple.product-type.bundle.ui-testing"; productReference = "000000000000000000000016"; buildConfigurationList = "000000000000000000000017"; buildPhases = ("000000000000000000000015", ); buildRules = (); dependencies = ("00000000000000000000003D", ); };
+  000000000000000000000015 = { isa = "PBXSourcesBuildPhase"; buildActionMask = "2147483647"; files = ("000000000000000000000035", ); runOnlyForDeploymentPostprocessing = "0"; };
+  000000000000000000000016 = { isa = "PBXFileReference"; path = "SearchUITests.xctest"; explicitFileType = "wrapper.cfbundle"; sourceTree = "BUILT_PRODUCTS_DIR"; };
+  000000000000000000000017 = { isa = "XCConfigurationList"; buildConfigurations = ("000000000000000000000018", ); defaultConfigurationName = "Debug"; defaultConfigurationIsVisible = "0"; };
+  000000000000000000000018 = { isa = "XCBuildConfiguration"; name = "Debug"; buildSettings = { PRODUCT_NAME = "SearchUITests"; PRODUCT_BUNDLE_IDENTIFIER = "org.example.lab6.SearchUITests"; GENERATE_INFOPLIST_FILE = "YES"; TARGETED_DEVICE_FAMILY = "1"; SUPPORTED_PLATFORMS = "iphonesimulator"; SWIFT_VERSION = "5.0"; TEST_TARGET_NAME = "SearchLab"; }; };
+  000000000000000000000028 = { isa = "PBXFileReference"; path = "Sources/Search.swift"; lastKnownFileType = "sourcecode.swift"; sourceTree = "<group>"; };
+  000000000000000000000029 = { isa = "PBXFileReference"; path = "Sources/Retry.swift"; lastKnownFileType = "sourcecode.swift"; sourceTree = "<group>"; };
+  00000000000000000000002A = { isa = "PBXFileReference"; path = "Sources/SearchApp.swift"; lastKnownFileType = "sourcecode.swift"; sourceTree = "<group>"; };
+  00000000000000000000002B = { isa = "PBXFileReference"; path = "UITests/SearchUITests.swift"; lastKnownFileType = "sourcecode.swift"; sourceTree = "<group>"; };
+  000000000000000000000032 = { isa = "PBXBuildFile"; fileRef = "000000000000000000000028"; };
+  000000000000000000000033 = { isa = "PBXBuildFile"; fileRef = "000000000000000000000029"; };
+  000000000000000000000034 = { isa = "PBXBuildFile"; fileRef = "00000000000000000000002A"; };
+  000000000000000000000035 = { isa = "PBXBuildFile"; fileRef = "00000000000000000000002B"; };
+  00000000000000000000003C = { isa = "PBXContainerItemProxy"; containerPortal = "000000000000000000000001"; proxyType = "1"; remoteGlobalIDString = "00000000000000000000000A"; remoteInfo = "SearchLab"; };
+  00000000000000000000003D = { isa = "PBXTargetDependency"; target = "00000000000000000000000A"; targetProxy = "00000000000000000000003C"; };
+ };
+ rootObject = 000000000000000000000001;
+}
