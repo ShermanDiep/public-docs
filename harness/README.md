@@ -6,7 +6,43 @@ Phase 0 giúp người duy trì biết phần nào đang tiết kiệm công s�
 
 **Đã xong Phase 0?** Mở [17 prompt triển khai Harness V2](./HARNESS-V2-PROMPTS.md). Bắt đầu ở bước 01 để đối chiếu các quyết định đã duyệt. Đến bước 08, bạn có thể thử chia một spec iOS thành kế hoạch PR trước khi sửa app.
 
-## Bắt đầu
+## Prompt khởi đầu cho Harness V2
+
+Sau khi hoàn thành Phase 0, mở Codex tại repo harness và gửi toàn bộ khối dưới đây một lần. Sau mỗi bước, xem kết quả rồi duyệt bước tiếp theo hoặc yêu cầu chỉnh sửa. Không cần sao chép từng prompt trong bộ 17 bước.
+
+~~~text
+Hãy đọc toàn bộ tài liệu sau:
+
+https://github.com/ShermanDiep/public-docs/blob/main/harness/HARNESS-V2-PROMPTS.md
+
+Tôi đã triển khai Phase 0 và muốn tiếp tục phát triển Harness V2.
+
+Hãy sử dụng tài liệu trên làm kế hoạch triển khai xuyên suốt.
+
+Nguyên tắc thực hiện:
+1. Bắt đầu từ Step 01.
+2. Mỗi lần chỉ thực hiện một Step.
+3. Sau mỗi Step, báo cáo kết quả, bằng chứng kiểm tra,
+   vấn đề còn tồn tại và đề xuất bước tiếp theo.
+4. Luôn dừng để tôi review và phê duyệt trước khi
+   chuyển sang Step tiếp theo.
+5. Không tự ý thay đổi các rule hiện có khi chưa được duyệt.
+6. Tận dụng tối đa skill, agent và công cụ hiện có.
+7. Khi đã có cơ chế checkpoint, lưu tiến độ sau mỗi Step
+   để có thể tiếp tục trong chat mới.
+8. Không tự ý commit, push hoặc tạo PR.
+9. Nếu tài liệu có điểm chưa phù hợp với repo hiện tại,
+   hãy phân tích và đề xuất điều chỉnh để tôi duyệt.
+10. Không gửi dữ liệu dự án ra bên ngoài.
+
+Nếu không đọc được tài liệu, hãy báo lại cho tôi.
+
+Bây giờ hãy thực hiện Step 01 và dừng để tôi review.
+~~~
+
+Ở bước 06, mở chat mới để thử khôi phục tiến độ. Ở bước 08, chuẩn bị một spec iOS để đánh giá kế hoạch chia PR.
+
+## Bắt đầu Phase 0
 
 1. Đọc [PHASE-0.md](./PHASE-0.md) để xác định phạm vi và tiêu chí đánh giá.
 2. Mở công cụ tại repo harness cần đánh giá. Dùng yêu cầu dưới đây khi hướng dẫn đã có sẵn để đọc.
